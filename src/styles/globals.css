@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base typography using design tokens ──────────────────────────────────── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface-bg-base text-text-base font-body text-body-sm antialiased;
+  }
+
+  h1 {
+    @apply font-heading text-h1 font-bold leading-h1;
+  }
+
+  h2 {
+    @apply font-heading text-h2 font-bold leading-h2;
+  }
+
+  h3 {
+    @apply font-heading text-h3 font-semibold leading-h3;
+  }
+
+  p {
+    @apply font-body text-body-sm leading-body-sm text-text-base;
+  }
+
+  a {
+    @apply text-text-highlight transition-colors duration-200 hover:text-text-base;
+  }
+}
+
+/* ── Reusable component layer ─────────────────────────────────────────────── */
+@layer components {
+  .type-body-sm {
+    @apply font-body text-body-sm leading-body-sm font-regular;
+  }
+
+  .type-body-md {
+    @apply font-body text-body-md leading-body-md font-regular;
+  }
+
+  .type-body-lg {
+    @apply font-body text-body-lg leading-body-lg font-regular;
+  }
+
+  .type-h1 {
+    @apply font-heading text-h1 leading-h1 font-bold;
+  }
+
+  .type-h2 {
+    @apply font-heading text-h2 leading-h2 font-bold;
+  }
+
+  .type-h3 {
+    @apply font-heading text-h3 leading-h3 font-semibold;
+  }
+}
