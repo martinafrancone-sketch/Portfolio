@@ -23,11 +23,11 @@
   }
 
   h2 {
-    @apply font-heading text-h2 font-bold leading-h2;
+    @apply font-heading text-h2 font-regular leading-h2;
   }
 
   h3 {
-    @apply font-heading text-h3 font-semibold leading-h3;
+    @apply font-body text-h3 font-semibold leading-h3;
   }
 
   p {
@@ -58,10 +58,10 @@
   }
 
   .type-h2 {
-    @apply font-heading text-h2 leading-h2 font-bold;
+    @apply font-heading text-h2 leading-h2 font-regular;
   }
 
   .type-h3 {
-    @apply font-heading text-h3 leading-h3 font-semibold;
+    @apply font-body text-h3 leading-h3 font-semibold;
   }
 }

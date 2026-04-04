@@ -2,7 +2,6 @@ import { useState } from 'react'
 import PageBio, { Mark } from '../components/PageBio'
 import Tabs from '../components/Tabs'
 import ProductCard from '../components/ProductCard'
-import Card from '../components/Card'
 import Container from '../components/Container'
 import Section from '../components/Section'
 import { workProjects, experiments } from '../data/design'
@@ -50,25 +49,19 @@ export default function Design() {
                 <ProductCard
                   key={project.id}
                   title={project.title}
-                  description={project.description}
-                  tags={project.tags}
-                  year={project.year}
+                  company={project.company}
                 />
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-sp-24">
+            <div className="flex flex-col">
               {experiments.map((item) => (
-                <Card key={item.id}>
-                  <Card.Image alt={item.title} />
-                  <div className="flex items-center justify-between">
-                    <Card.Title>{item.title}</Card.Title>
-                    <span className="type-body-sm text-text-highlight opacity-60">
-                      {item.year}
-                    </span>
-                  </div>
-                  <Card.Body>{item.description}</Card.Body>
-                </Card>
+                <ProductCard
+                  key={item.id}
+                  title={item.title}
+                  company={item.company}
+                  year={item.year}
+                />
               ))}
             </div>
           )}

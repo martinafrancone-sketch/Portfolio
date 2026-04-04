@@ -1,40 +1,54 @@
-// Button component — design tokens: Surface.Button + Text.button-text + Sizes
-const VARIANTS = {
-  primary:
-    'bg-surface-button-on text-text-button-text border border-border-primary ' +
-    'hover:bg-surface-button-hover active:bg-surface-button-off active:text-text-base',
-  ghost:
-    'bg-transparent text-text-base border border-border-primary ' +
-    'hover:bg-surface-bg-highlight active:bg-surface-button-off',
-  dark:
-    'bg-surface-button-off text-text-base border border-border-primary ' +
-    'hover:bg-surface-bg-highlight-blue active:bg-blue-100',
+// Button — design tokens: Surface.Button + Text + Sizes
+// Figma-exported states: selected, deselected, link-selected, link-deselected
+// Regular buttons: flexible width via padding, fixed height 44px, rd-8
+// Link buttons:    text-only, no background, underline controls active state
+
+// Base for filled buttons (selected / deselected)
+export const BUTTON_BASE =
+  'inline-flex items-center justify-center ' +
+  'h-[44px] px-sp-16 ' +
+  'font-body text-body-md font-semibold ' +
+  'rounded-rd-8 ' +
+  'transition-colors duration-200 cursor-pointer ' +
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white-100'
+
+// Base for link-style buttons (link-selected / link-deselected)
+export const LINK_BUTTON_BASE =
+  'inline-flex items-center justify-center ' +
+  'font-body text-body-md font-semibold ' +
+  'transition-colors duration-200 cursor-pointer ' +
+  'focus-visible:outline-none'
+
+export const BUTTON_VARIANTS = {
+  // Filled states
+  selected:
+    'bg-surface-button-on text-text-button-text ' +
+    'hover:bg-surface-button-hover hover:text-text-button-text',
+  deselected:
+    'bg-surface-button-off text-text-base ' +
+    'hover:bg-surface-button-hover hover:text-text-button-text',
+  // Link states — white text, no background, underline signals active
+  'link-selected':
+    'bg-transparent text-text-base underline underline-offset-4',
+  'link-deselected':
+    'bg-transparent text-text-base no-underline hover:text-text-highlight',
 }
 
-const SIZES = {
-  sm: 'px-sp-16 py-sp-8 text-body-sm',
-  md: 'px-sp-24 py-sp-16 text-body-md',
-  lg: 'px-sp-40 py-sp-24 text-body-lg',
-}
+const LINK_VARIANTS = new Set(['link-selected', 'link-deselected'])
 
 export default function Button({
   children,
-  variant = 'primary',
-  size = 'md',
+  variant = 'deselected',
   className = '',
   as: Tag = 'button',
   ...props
 }) {
+  const isLink = LINK_VARIANTS.has(variant)
   return (
     <Tag
       className={[
-        'inline-flex items-center justify-center gap-8',
-        'font-body font-semibold',
-        'rounded-rd-200',
-        'transition-colors duration-200 cursor-pointer',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white-100',
-        VARIANTS[variant] ?? VARIANTS.primary,
-        SIZES[size] ?? SIZES.md,
+        isLink ? LINK_BUTTON_BASE : BUTTON_BASE,
+        BUTTON_VARIANTS[variant] ?? BUTTON_VARIANTS.deselected,
         className,
       ].join(' ')}
       {...props}
