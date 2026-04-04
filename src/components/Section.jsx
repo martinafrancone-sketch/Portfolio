@@ -3,7 +3,7 @@ export default function Section({ children, className = '', id, ...props }) {
   return (
     <section
       id={id}
-      className={['py-80 md:py-120', className].join(' ')}
+      className={['py-[100px]', className].join(' ')}
       {...props}
     >
       {children}
@@ -16,7 +16,7 @@ Section.Header = function SectionHeader({ eyebrow, title, description, className
   return (
     <div className={['mb-sp-40 flex flex-col gap-sp-16', className].join(' ')}>
       {eyebrow && (
-        <span className="type-body-sm text-text-highlight uppercase tracking-widest">
+        <span className="type-body-sm text-text-highlight tracking-widest">
           {eyebrow}
         </span>
       )}
