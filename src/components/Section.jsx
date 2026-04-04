@@ -14,7 +14,7 @@ export default function Section({ children, className = '', id, ...props }) {
 // ── Section header ───────────────────────────────────────────────────────────
 Section.Header = function SectionHeader({ eyebrow, title, description, className = '' }) {
   return (
-    <div className={['mb-sp-40 flex flex-col gap-sp-16', className].join(' ')}>
+    <div className={['mb-[50px] flex flex-col gap-sp-16', className].join(' ')}>
       {eyebrow && (
         <span className="type-body-sm text-text-highlight tracking-widest">
           {eyebrow}

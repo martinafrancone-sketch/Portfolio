@@ -3,16 +3,19 @@ export const workProjects = [
     id: 1,
     title: 'This is how I redesigned a platform used by +650,000 users',
     company: 'Native Instruments',
+    to: '/design/native-instruments',
   },
   {
     id: 2,
     title: 'This is how I improved the ad publishing process for +200 Sky employees',
     company: 'Sky',
+    to: '/design/sky',
   },
   {
     id: 3,
     title: 'This is how I designed an app that resulted in +100k installs and 4.8★ iOS rating',
     company: 'Bauer Media Group',
+    to: '/design/bauer-media',
   },
 ]
 

@@ -5,6 +5,9 @@ import Home from './pages/Home'
 import Design from './pages/Design'
 import Illustration from './pages/Illustration'
 import About from './pages/About'
+import NativeInstruments from './pages/cases/NativeInstruments'
+import Sky from './pages/cases/Sky'
+import BauerMedia from './pages/cases/BauerMedia'
 
 export default function App() {
   return (
@@ -15,6 +18,9 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/design" element={<Design />} />
+            <Route path="/design/native-instruments" element={<NativeInstruments />} />
+            <Route path="/design/sky" element={<Sky />} />
+            <Route path="/design/bauer-media" element={<BauerMedia />} />
             <Route path="/illustration" element={<Illustration />} />
             <Route path="/about" element={<About />} />
           </Routes>

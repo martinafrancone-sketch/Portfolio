@@ -1,8 +1,8 @@
+import { Link } from 'react-router-dom'
 import Button from './Button'
 
 // ProductCard — horizontal layout with image on the left and text on the right.
-// Used in the Design page Work and Experiments tabs.
-export default function ProductCard({ title, company, year, className = '' }) {
+export default function ProductCard({ title, company, year, to, className = '' }) {
   return (
     <article
       className={[
@@ -27,9 +27,13 @@ export default function ProductCard({ title, company, year, className = '' }) {
         {company && (
           <p className="type-body-md text-text-highlight">{company}</p>
         )}
-        <div className="mt-sp-8">
-          <Button variant="deselected">View case study →</Button>
-        </div>
+        {to && (
+          <div className="mt-sp-8">
+            <Button as={Link} to={to} variant="deselected">
+              View case study →
+            </Button>
+          </div>
+        )}
       </div>
     </article>
   )

@@ -50,6 +50,7 @@ export default function Design() {
                   key={project.id}
                   title={project.title}
                   company={project.company}
+                  to={project.to}
                 />
               ))}
             </div>
