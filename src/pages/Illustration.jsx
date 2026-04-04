@@ -1,6 +1,7 @@
+import { Link } from 'react-router-dom'
 import PageBio, { Mark } from '../components/PageBio'
 import Section from '../components/Section'
-import Container from '../components/Container'
+import Container, { PageColumns } from '../components/Container'
 import { illustrationSections } from '../data/illustration'
 
 const SELECTED_CLIENTS =
@@ -8,7 +9,7 @@ const SELECTED_CLIENTS =
 
 // Most recent first
 const EXHIBITIONS = [
-  'Green Alley Studios — London, UK 2025 | St.art gallery — London, UK 2024 | Book launch & solo exhibition — London, UK 2024 | Solo exhibition at Second Home — London, UK 2022 | Dog & Bone Gallery — Brighton, UK 2021 | Torino Graphic Days — Turin, Italy 2018 | Cinematica Festival — Ancona, Italy 2018 | Torino Graphic Days — Turin, Italy 2017 | Be Alternative Festival — Cosenza, Italy 2017 | Astoria — Turin, Italy 2017',
+  'Green Alley Studios — London, UK 2025 | St.art Gallery — London, UK 2024 | Book launch & solo exhibition — London, UK 2024 | Solo exhibition at Second Home — London, UK 2022 | Dog & Bone Gallery — Brighton, UK 2021 | Torino Graphic Days — Turin, Italy 2018 | Cinematica Festival — Ancona, Italy 2018 | Torino Graphic Days — Turin, Italy 2017 | Be Alternative Festival — Cosenza, Italy 2017 | Astoria — Turin, Italy 2017',
 ]
 
 export default function Illustration() {
@@ -24,8 +25,8 @@ export default function Illustration() {
       </PageBio>
 
       {/* ── Illustration sections ──────────────────────────────────────────── */}
-      <Section>
-        <Container>
+      <Container>
+        <Section>
           <div className="flex flex-col gap-[100px]">
             {illustrationSections.map((section) => (
               <div key={section.id}>
@@ -33,31 +34,50 @@ export default function Illustration() {
                 <h2 className="type-h2 text-text-base mb-[50px]">{section.title}</h2>
 
                 {/* Left-aligned image grid — starts flush with the section title */}
-                <div className="flex flex-wrap justify-start gap-x-[24px] gap-y-[50px]">
-                  {section.images.map((img) => (
-                    <div key={img.id} className="flex flex-col gap-sp-8" style={{ width: '247px' }}>
-                      <div
-                        className="rounded-rd-4 overflow-hidden bg-surface-bg-highlight shrink-0"
-                        style={{ width: '247px', height: '353px' }}
+                <div className="flex flex-wrap justify-start gap-x-[44px] gap-y-[50px]">
+                  {section.images.map((img) => {
+                    const inner = (
+                      <>
+                        <div
+                          className="rounded-rd-4 overflow-hidden bg-surface-bg-highlight shrink-0"
+                          style={{ width: '247px', height: '353px' }}
+                        >
+                          {img.src ? (
+                            <img
+                              src={img.src}
+                              alt={img.alt}
+                              className="w-full h-full object-cover"
+                            />
+                          ) : null}
+                        </div>
+                        {img.caption && (
+                          <p className={`type-body-sm text-text-highlight${img.to ? ' underline' : ''}`}>
+                            {img.caption}
+                          </p>
+                        )}
+                      </>
+                    )
+                    return img.to ? (
+                      <Link
+                        key={img.id}
+                        to={img.to}
+                        className="flex flex-col gap-sp-8 group"
+                        style={{ width: '247px' }}
                       >
-                        {img.src ? (
-                          <img
-                            src={img.src}
-                            alt={img.alt}
-                            className="w-full h-full object-cover"
-                          />
-                        ) : null}
+                        {inner}
+                      </Link>
+                    ) : (
+                      <div key={img.id} className="flex flex-col gap-sp-8" style={{ width: '247px' }}>
+                        {inner}
                       </div>
-                      {img.caption && (
-                        <p className="type-body-sm text-text-highlight">{img.caption}</p>
-                      )}
-                    </div>
-                  ))}
+                    )
+                  })}
                 </div>
 
                 {/* Selected clients + Exhibitions — shown only after section 1 */}
                 {section.id === 1 && (
-                  <div className="mt-[100px] grid grid-cols-1 md:grid-cols-2 gap-sp-40">
+                  <div className="mt-[100px]">
+                    <PageColumns>
                     {/* Selected clients */}
                     <div className="flex flex-col gap-[50px]">
                       <h3 className="type-h3 text-text-base">Selected clients</h3>
@@ -75,13 +95,14 @@ export default function Illustration() {
                         ))}
                       </ul>
                     </div>
+                    </PageColumns>
                   </div>
                 )}
               </div>
             ))}
           </div>
-        </Container>
-      </Section>
+        </Section>
+      </Container>
     </>
   )
 }

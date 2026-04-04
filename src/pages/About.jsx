@@ -1,5 +1,5 @@
-import Container from '../components/Container'
 import Section from '../components/Section'
+import Container, { PageColumns } from '../components/Container'
 
 const SKILLS = [
   'Product Design',
@@ -50,74 +50,81 @@ const EDUCATION = [
     period: '2019 – 2020',
   },
   {
-    degree: 'Design & Visual Communication',
+    degree: 'BSc in Design and visual communication',
     institution: 'Polytechnic University of Turin',
     period: '2015 – 2018',
   },
 ]
 
+const dividerWithinSection = 'my-sp-40 h-px bg-text-base opacity-[0.12]'
+const dividerSectionLine = 'h-[2px] bg-text-base opacity-30'
+
 export default function About() {
   return (
     <>
-      {/* ── Bio — full-bleed two-column: blue scrollable left, sticky image right ── */}
-      <section className="flex flex-col md:flex-row md:items-start">
+      <section className="pt-[212px]">
+        <Container>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-[44px] pb-[50px]">
+            <div className="min-w-0 max-w-[600px]">
+              <h2 className="font-heading text-h2 leading-h2 font-regular text-text-base">
+                I'm a <span className="text-text-highlight">Senior Product Designer</span> specialised in{' '}
+                <span className="text-text-highlight">end-to-end experiences</span> and{' '}
+                <span className="text-text-highlight">product strategy</span> for media &amp; creative platforms.
+              </h2>
 
-        {/* Left — transparent outer provides 100px gap below navbar;
-                  inner blue panel wraps text with 50px padding all around */}
-        <div className="flex-1 pt-[212px]">
-          <div className="bg-blue-100 p-[50px]">
-            {/* Paragraph 1 — main statement */}
-            <h2 className="font-heading text-h2 leading-h2 font-regular text-text-base">
-              I'm a senior product designer specialised in end-to-end experiences
-              and product strategy for media &amp; creative platforms.
-            </h2>
+              <div className={dividerWithinSection} />
 
-            {/* Divider */}
-            <div className="my-sp-40 h-px bg-text-base opacity-20" />
+              <p className="font-heading text-h2 leading-h2 font-regular text-text-base">
+                I grew up in the <span className="text-text-highlight">Italian Alps</span>, surrounded by mountains and nature.
+                After studying design and later doing an{' '}
+                <span className="text-text-highlight">MSc in UX Design</span>, I lived
+                in Sweden, Denmark, and eventually settled in the UK.
+              </p>
 
-            {/* Paragraph 2 */}
-            <p className="font-heading text-h2 leading-h2 font-regular text-text-base">
-              I grew up in the Italian Alps, surrounded by mountains and nature.
-              After studying design and later doing an MSc in UX Design, I lived
-              in Sweden, Denmark, and eventually settled in the UK.
-            </p>
+              <div className={dividerWithinSection} />
 
-            {/* Divider */}
-            <div className="my-sp-40 h-px bg-text-base opacity-20" />
+              <p className="font-heading text-h2 leading-h2 font-regular text-text-base">
+                I love designing, and I've recently taught myself{' '}
+                <span className="text-text-highlight">AI coding</span>, which is how I built this website.
+              </p>
+              <p className="font-heading text-h2 leading-h2 font-regular text-text-base mt-sp-24">
+                Outside of work, you'll find me drawing, climbing, crocheting, or
+                playing the piano.
+              </p>
+            </div>
 
-            {/* Paragraph 3 */}
-            <p className="font-heading text-h2 leading-h2 font-regular text-text-base">
-              I love designing, and I've recently taught myself to code and
-              experiment with AI coding.
-            </p>
-            <p className="font-heading text-h2 leading-h2 font-regular text-text-base mt-sp-24">
-              Outside of work, you'll find me drawing, climbing, crocheting, or
-              playing the piano.
-            </p>
+            {/* Sticky for full bio scroll; top clears fixed navbar; object-contain keeps portrait fully visible */}
+            <div className="hidden md:flex md:sticky md:top-[112px] h-full min-h-0 min-w-0 items-start justify-end">
+              <div className="w-full max-w-[400px] max-h-[min(400px,calc(100vh-112px))] aspect-square rounded-rd-8 overflow-hidden shrink-0 bg-surface-bg-highlight flex items-center justify-center">
+                <img
+                  src="/Photos/68bcd563-b099-4eb4-8d18-d047178c1253.jpg"
+                  alt="Martina Francone"
+                  className="max-w-full max-h-full w-full h-full object-contain"
+                />
+              </div>
+            </div>
+
+            <div className="md:hidden flex justify-center col-span-full pt-sp-24 pb-sp-24">
+              <div className="w-full aspect-square max-w-[400px] rounded-rd-8 overflow-hidden bg-surface-bg-highlight flex items-center justify-center">
+                <img
+                  src="/Photos/68bcd563-b099-4eb4-8d18-d047178c1253.jpg"
+                  alt="Martina Francone"
+                  className="max-w-full max-h-full w-full h-full object-contain"
+                />
+              </div>
+            </div>
           </div>
-        </div>
-
-        {/* Right — sticky image, top-aligned with the blue panel */}
-        <div className="hidden md:flex md:sticky md:top-0 w-[45%] shrink-0 items-start justify-center pt-[212px] pr-sp-40">
-          <div className="w-full aspect-square max-w-[400px] rounded-rd-8 bg-surface-bg-highlight border border-border-primary flex items-center justify-center">
-            <span className="type-h1 text-text-highlight opacity-30">MF</span>
-          </div>
-        </div>
-
-        {/* Mobile image — shown below text, not sticky */}
-        <div className="md:hidden w-full flex items-center justify-center p-sp-24">
-          <div className="w-full aspect-square max-w-[400px] rounded-rd-8 bg-surface-bg-highlight border border-border-primary flex items-center justify-center">
-            <span className="type-h1 text-text-highlight opacity-30">MF</span>
-          </div>
-        </div>
+        </Container>
       </section>
 
-      {/* ── Skills / Experience / Education — 100px gap between each ─────────── */}
-      <section className="py-[100px]">
-        <Container>
+      <Container>
+        <div className={`my-sp-40 ${dividerSectionLine}`} />
+      </Container>
+
+      <Container className="pb-[100px]">
+        <Section className="!py-0 pt-[60px] !pb-0">
           <div className="flex flex-col gap-[100px]">
 
-            {/* Skills & tools */}
             <div>
               <Section.Header eyebrow="Expertise" title="Skills & tools" />
               <div className="flex flex-wrap gap-x-sp-8 gap-y-[24px]">
@@ -132,45 +139,39 @@ export default function About() {
               </div>
             </div>
 
-            {/* Experience */}
-            <div>
-              <Section.Header eyebrow="Career" title="Experience" />
-              <ol className="flex flex-col">
-                {EXPERIENCE.map(({ role, company, period }) => (
-                  <li key={`${company}-${period}`} className="py-sp-24 flex flex-col md:flex-row gap-sp-16 md:gap-sp-40">
-                    <div className="md:w-[200px] shrink-0">
+            <div className={`${dividerSectionLine} shrink-0`} />
+
+            <PageColumns>
+              <div>
+                <Section.Header eyebrow="Career" title="Experience" />
+                <ol className="flex flex-col gap-sp-24">
+                  {EXPERIENCE.map(({ role, company, period }) => (
+                    <li key={`${company}-${period}`} className="flex flex-col gap-sp-8">
                       <p className="type-body-sm text-text-highlight opacity-60">{period}</p>
-                    </div>
-                    <div className="flex flex-col gap-sp-8">
                       <h3 className="type-h3 text-text-base">{role}</h3>
                       <p className="type-body-sm text-text-highlight">{company}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
 
-            {/* Education */}
-            <div>
-              <Section.Header eyebrow="Education" title="Education" />
-              <ol className="flex flex-col">
-                {EDUCATION.map(({ degree, institution, period }) => (
-                  <li key={institution} className="py-sp-24 flex flex-col md:flex-row gap-sp-16 md:gap-sp-40">
-                    <div className="md:w-[200px] shrink-0">
+              <div>
+                <Section.Header eyebrow="Education" title="Education" />
+                <ol className="flex flex-col gap-sp-24">
+                  {EDUCATION.map(({ degree, institution, period }) => (
+                    <li key={institution} className="flex flex-col gap-sp-8">
                       <p className="type-body-sm text-text-highlight opacity-60">{period}</p>
-                    </div>
-                    <div className="flex flex-col gap-sp-8">
                       <h3 className="type-h3 text-text-base">{degree}</h3>
                       <p className="type-body-sm text-text-highlight">{institution}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </PageColumns>
 
           </div>
-        </Container>
-      </section>
+        </Section>
+      </Container>
     </>
   )
 }

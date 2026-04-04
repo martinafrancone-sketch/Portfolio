@@ -71,7 +71,7 @@ export default function Sky() {
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────────────────────────── */}
-      <section className="pt-[212px] pb-[100px] px-[100px]">
+      <section className="pt-[212px] pb-[100px]">
         <Container>
           <div className="flex flex-col gap-sp-24 max-w-[800px]">
             <p className="type-body-sm text-text-highlight">Sky · Senior UX Designer · Jun 2024 – Jul 2025</p>
@@ -94,7 +94,7 @@ export default function Sky() {
       {/* ── Meta strip ───────────────────────────────────────────────────────── */}
       <section className="py-[100px] border-b border-border-primary">
         <Container>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-sp-40">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-[44px]">
             {META.map(({ label, value }) => (
               <div key={label} className="flex flex-col gap-sp-8">
                 <p className="type-body-sm text-text-highlight">{label}</p>
@@ -109,7 +109,7 @@ export default function Sky() {
       <section className="py-[100px] border-b border-border-primary">
         <Container>
           <SectionLabel>Impact</SectionLabel>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-sp-40">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-[44px]">
             {METRICS.map(({ value, label }) => (
               <div key={label} className="flex flex-col gap-sp-8">
                 <p className="font-heading text-h2 leading-h2 font-regular text-text-highlight">{value}</p>
@@ -123,7 +123,7 @@ export default function Sky() {
       {/* ── Overview ─────────────────────────────────────────────────────────── */}
       <section className="py-[100px] border-b border-border-primary">
         <Container>
-          <div className="flex flex-col md:flex-row gap-sp-40 md:gap-[80px]">
+          <div className="flex flex-col md:flex-row gap-[44px]">
             <div className="md:w-[30%] shrink-0">
               <SectionLabel>Overview</SectionLabel>
             </div>
@@ -147,7 +147,7 @@ export default function Sky() {
       {/* ── Challenge ────────────────────────────────────────────────────────── */}
       <section className="py-[100px] border-b border-border-primary">
         <Container>
-          <div className="flex flex-col md:flex-row gap-sp-40 md:gap-[80px]">
+          <div className="flex flex-col md:flex-row gap-[44px]">
             <div className="md:w-[30%] shrink-0">
               <SectionLabel>The challenge</SectionLabel>
             </div>
@@ -177,11 +177,11 @@ export default function Sky() {
       <section className="py-[100px] border-b border-border-primary">
         <Container>
           <SectionLabel>My process</SectionLabel>
-          <div className="flex flex-col gap-sp-40">
+          <div className="flex flex-col gap-[44px]">
             {PROCESS_STEPS.map(({ step, title, body }, idx) => (
               <div key={step}>
                 {idx > 0 && <Divider />}
-                <div className="flex flex-col md:flex-row gap-sp-24 md:gap-sp-40">
+                <div className="flex flex-col md:flex-row gap-[44px]">
                   <div className="md:w-[120px] shrink-0">
                     <p className="font-heading text-h3 leading-h3 font-regular text-text-highlight opacity-40">
                       {step}
@@ -202,7 +202,7 @@ export default function Sky() {
       <section className="py-[100px] border-b border-border-primary">
         <Container>
           <SectionLabel>Design work</SectionLabel>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-sp-24">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-[44px]">
             {[
               'Publishing workflow — before',
               'Publishing workflow — after',
@@ -223,7 +223,7 @@ export default function Sky() {
       {/* ── Deliverables ─────────────────────────────────────────────────────── */}
       <section className="py-[100px] border-b border-border-primary">
         <Container>
-          <div className="flex flex-col md:flex-row gap-sp-40 md:gap-[80px]">
+          <div className="flex flex-col md:flex-row gap-[44px]">
             <div className="md:w-[30%] shrink-0">
               <SectionLabel>Key deliverables</SectionLabel>
             </div>
