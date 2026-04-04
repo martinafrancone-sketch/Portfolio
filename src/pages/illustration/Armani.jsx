@@ -25,7 +25,7 @@ export default function Armani() {
           </Link>
 
           {/* Image grid */}
-          <div className="flex flex-wrap gap-x-[24px] gap-y-[50px]">
+          <div className="flex flex-wrap justify-start gap-x-[44px] gap-y-[50px]">
             {IMAGES.map((img) => (
               <div
                 key={img.id}

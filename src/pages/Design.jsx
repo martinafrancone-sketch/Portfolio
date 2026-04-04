@@ -28,21 +28,19 @@ export default function Design() {
       </PageBio>
 
       {/* ── Tab toggle ────────────────────────────────────────────────────── */}
-      <div className="py-sp-24">
-        <Container>
-          <div className="flex justify-center">
-            <Tabs
-              tabs={TAB_OPTIONS}
-              active={activeTab}
-              onChange={setActiveTab}
-            />
-          </div>
-        </Container>
-      </div>
+      <Container>
+        <div className="py-sp-24 flex justify-center">
+          <Tabs
+            tabs={TAB_OPTIONS}
+            active={activeTab}
+            onChange={setActiveTab}
+          />
+        </div>
+      </Container>
 
       {/* ── Tab content ───────────────────────────────────────────────────── */}
-      <Section>
-        <Container>
+      <Container>
+        <Section>
           {activeTab === 'work' ? (
             <div className="flex flex-col">
               {workProjects.map((project) => (
@@ -69,8 +67,8 @@ export default function Design() {
               ))}
             </div>
           )}
-        </Container>
-      </Section>
+        </Section>
+      </Container>
     </>
   )
 }

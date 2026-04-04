@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import Container, { PageColumns } from '../components/Container'
 
 // ── Data ─────────────────────────────────────────────────────────────────────
 
@@ -76,18 +77,20 @@ export default function Home() {
           </div>
         ))}
 
-        {/* Text is a normal flex child — centred by parent flex */}
-        <div className="relative z-10">
-          <h2 className="font-heading text-h2 leading-h2 font-regular text-text-base text-center max-w-[500px]">
-            Hi, I'm Martina.
-            <br />
-            I'm a{' '}
-            <Link to="/design" className="underline text-text-highlight">Senior Product Designer</Link>
-            {' '}and{' '}
-            <Link to="/illustration" className="underline text-text-highlight">illustrator</Link>
-            , based in London, UK.
-          </h2>
-        </div>
+        {/* Centred headline — Container keeps 100px gutters; inner centres within padded band */}
+        <Container className="relative z-10 flex justify-center pointer-events-none">
+          <div className="pointer-events-auto">
+            <h2 className="font-heading text-h2 leading-h2 font-regular text-text-base text-center max-w-[500px]">
+              Hi, I'm Martina.
+              <br />
+              I'm a{' '}
+              <Link to="/design" className="underline text-text-highlight">Senior Product Designer</Link>
+              {' '}and{' '}
+              <Link to="/illustration" className="underline text-text-highlight">illustrator</Link>
+              , based in London, UK.
+            </h2>
+          </div>
+        </Container>
       </section>
 
       {/* ── Blue bio + case-study images ─────────────────────────────────────── */}
@@ -97,28 +100,32 @@ export default function Home() {
         Right column: flex-1 images fill the column without buttons.
       */}
       {/* ── Bio statements — centred H2, 100px side padding ─────────────────── */}
-      <section className="px-[20px] md:px-[100px] py-[100px] mb-[100px] text-center">
-        <h2 className="type-h2 text-text-base">
-          I specialise in <span className="text-text-highlight">end-to-end journeys</span> and{' '}
-          <span className="text-text-highlight">product strategy</span> for media
-          and creative platforms — across{' '}
-          <span className="text-text-highlight">TV, film, audio &amp; music production</span>.
-        </h2>
+      <section className="py-[100px] mb-[100px]">
+        <Container>
+          <div className="text-center">
+            <h2 className="type-h2 text-text-base">
+              I specialise in <span className="text-text-highlight">end-to-end journeys</span> and{' '}
+              <span className="text-text-highlight">product strategy</span> for media
+              and creative platforms — across{' '}
+              <span className="text-text-highlight">TV, film, audio &amp; music production</span>.
+            </h2>
 
-        <div className="my-sp-40 h-px bg-text-base opacity-20" />
+            <div className="my-sp-40 h-px bg-text-base opacity-20" />
 
-        <h2 className="type-h2 text-text-base">
-          I designed an app that resulted in{' '}
-          <span className="text-text-highlight">+100k installs</span> and{' '}
-          <span className="text-text-highlight">4.8★ iOS rating</span>.
-        </h2>
+            <h2 className="type-h2 text-text-base">
+              I designed an app that resulted in{' '}
+              <span className="text-text-highlight">+100k installs</span> and{' '}
+              <span className="text-text-highlight">4.8★ iOS rating</span>.
+            </h2>
 
-        <div className="my-sp-40 h-px bg-text-base opacity-20" />
+            <div className="my-sp-40 h-px bg-text-base opacity-20" />
 
-        <h2 className="type-h2 text-text-base">
-          I am currently in charge of the design and product strategy of a
-          platform used by <span className="text-text-highlight">+650,000 users</span>.
-        </h2>
+            <h2 className="type-h2 text-text-base">
+              I am currently in charge of the design and product strategy of a
+              platform used by <span className="text-text-highlight">+650,000 users</span>.
+            </h2>
+          </div>
+        </Container>
       </section>
 
       {/* ── Book covers — centred H2 with 4 scattered images ─────────────────── */}
@@ -127,7 +134,7 @@ export default function Home() {
         Images are absolutely positioned; text is z-10 and centred.
       */}
       {/* flex items-center centres the text vertically within the image area */}
-      <section className="relative overflow-hidden min-h-[520px] py-[100px] px-[20px] md:px-[100px] border-t border-border-primary border-b flex items-center justify-center">
+      <section className="relative overflow-hidden min-h-[520px] py-[100px] border-t border-border-primary border-b flex items-center justify-center">
         {ILLUSTRATION_IMAGES.map(({ id, src, style }) => (
           <div
             key={id}
@@ -138,32 +145,36 @@ export default function Home() {
           </div>
         ))}
 
-        <div className="relative z-10">
-          <h2 className="font-heading text-h2 leading-h2 font-regular text-text-base text-center max-w-[500px]">
-            I also love to create{' '}
-            <span className="text-text-highlight">book covers</span> &amp;{' '}
-            <span className="text-text-highlight">narrative illustrations</span>{' '}
-            inspired by homes, interiors, and spaces.
-          </h2>
-        </div>
+        <Container className="relative z-10 flex justify-center pointer-events-none">
+          <div className="pointer-events-auto">
+            <h2 className="font-heading text-h2 leading-h2 font-regular text-text-base text-center max-w-[500px]">
+              I also love to create{' '}
+              <span className="text-text-highlight">book covers</span> &amp;{' '}
+              <span className="text-text-highlight">narrative illustrations</span>{' '}
+              inspired by homes, interiors, and spaces.
+            </h2>
+          </div>
+        </Container>
       </section>
 
       {/* ── Testimonials ─────────────────────────────────────────────────────── */}
-      <section className="py-[100px] px-[20px] md:px-[100px]">
-        <h2 className="font-heading text-h2 leading-h2 font-regular text-text-base text-center mb-[50px]">
-          What people are saying
-        </h2>
+      <section className="py-[100px]">
+        <Container>
+          <h2 className="font-heading text-h2 leading-h2 font-regular text-text-base text-center mb-[50px]">
+            What people are saying
+          </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-sp-40">
-          {TESTIMONIALS.map(({ id, quote, credit }) => (
-            <div key={id} className="flex flex-col gap-sp-16">
-              <p className="type-body-sm text-text-base whitespace-pre-line">
-                {quote}
-              </p>
-              <p className="type-body-sm text-text-highlight">— {credit}</p>
-            </div>
-          ))}
-        </div>
+          <PageColumns columns={3}>
+            {TESTIMONIALS.map(({ id, quote, credit }) => (
+              <div key={id} className="flex flex-col gap-sp-16">
+                <p className="type-body-sm text-text-base whitespace-pre-line">
+                  {quote}
+                </p>
+                <p className="type-body-sm text-text-highlight">— {credit}</p>
+              </div>
+            ))}
+          </PageColumns>
+        </Container>
       </section>
     </>
   )

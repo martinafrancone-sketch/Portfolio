@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import PageBio, { Mark } from '../components/PageBio'
 import Section from '../components/Section'
-import Container from '../components/Container'
+import Container, { PageColumns } from '../components/Container'
 import { illustrationSections } from '../data/illustration'
 
 const SELECTED_CLIENTS =
@@ -25,8 +25,8 @@ export default function Illustration() {
       </PageBio>
 
       {/* ── Illustration sections ──────────────────────────────────────────── */}
-      <Section>
-        <Container>
+      <Container>
+        <Section>
           <div className="flex flex-col gap-[100px]">
             {illustrationSections.map((section) => (
               <div key={section.id}>
@@ -34,7 +34,7 @@ export default function Illustration() {
                 <h2 className="type-h2 text-text-base mb-[50px]">{section.title}</h2>
 
                 {/* Left-aligned image grid — starts flush with the section title */}
-                <div className="flex flex-wrap justify-start gap-x-[24px] gap-y-[50px]">
+                <div className="flex flex-wrap justify-start gap-x-[44px] gap-y-[50px]">
                   {section.images.map((img) => {
                     const inner = (
                       <>
@@ -76,7 +76,8 @@ export default function Illustration() {
 
                 {/* Selected clients + Exhibitions — shown only after section 1 */}
                 {section.id === 1 && (
-                  <div className="mt-[100px] grid grid-cols-1 md:grid-cols-2 gap-sp-40">
+                  <div className="mt-[100px]">
+                    <PageColumns>
                     {/* Selected clients */}
                     <div className="flex flex-col gap-[50px]">
                       <h3 className="type-h3 text-text-base">Selected clients</h3>
@@ -94,13 +95,14 @@ export default function Illustration() {
                         ))}
                       </ul>
                     </div>
+                    </PageColumns>
                   </div>
                 )}
               </div>
             ))}
           </div>
-        </Container>
-      </Section>
+        </Section>
+      </Container>
     </>
   )
 }
