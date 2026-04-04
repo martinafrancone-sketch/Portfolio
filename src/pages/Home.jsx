@@ -1,31 +1,33 @@
+import { Link } from 'react-router-dom'
+
 // ── Data ─────────────────────────────────────────────────────────────────────
 
 // Hero: 8 scattered images — top images start at 212px (100px below the ~112px navbar)
 const HERO_IMAGES = [
   // Left cluster
-  { id: 1, style: { top: '215px',   left: '5%',   width: '115px', height: '155px', transform: 'rotate(-3deg)' } },
-  { id: 2, style: { top: '212px',   left: '17%',  width: '140px', height: '185px', transform: 'rotate(2deg)'  } },
-  { id: 3, style: { bottom: '90px', left: '4%',   width: '150px', height: '198px', transform: 'rotate(-1deg)' } },
-  { id: 4, style: { bottom: '40px', left: '18%',  width: '128px', height: '170px', transform: 'rotate(3deg)'  } },
+  { id: 1, src: '/Photos/DSC05133.jpg',      style: { top: '215px',   left: '5%',   width: '115px', height: '155px', transform: 'rotate(-3deg)' } },
+  { id: 2, src: '/Photos/IMG_7646.jpg',                       style: { top: '212px',   left: '17%',  width: '140px', height: '185px', transform: 'rotate(2deg)'  } },
+  { id: 3, src: '/Photos/IMG_2979.JPG',                style: { bottom: '90px', left: '4%',   width: '150px', height: '198px', transform: 'rotate(-1deg)' } },
+  { id: 4, src: '/Photos/f604af80-7174-4c84-9985-aede365e134d.JPG', style: { bottom: '40px', left: '18%',  width: '128px', height: '170px', transform: 'rotate(3deg)'  } },
   // Right cluster
-  { id: 5, style: { top: '212px',   right: '18%', width: '125px', height: '165px', transform: 'rotate(-2deg)' } },
-  { id: 6, style: { top: '218px',   right: '4%',  width: '138px', height: '182px', transform: 'rotate(3deg)'  } },
-  { id: 7, style: { bottom: '80px', right: '18%', width: '125px', height: '168px', transform: 'rotate(1deg)'  } },
-  { id: 8, style: { bottom: '35px', right: '4%',  width: '135px', height: '178px', transform: 'rotate(-2deg)' } },
+  { id: 5, src: '/Illustrations/IMG_5223.jpg',         style: { top: '212px',   right: '18%', width: '125px', height: '165px', transform: 'rotate(-2deg)' } },
+  { id: 6, src: '/Photos/portfolio-photo.jpg',         style: { top: '218px',   right: '4%',  width: '138px', height: '182px', transform: 'rotate(3deg)'  } },
+  { id: 7, src: '/Photos/IMG_6637.jpeg',                               style: { bottom: '80px', right: '18%', width: '125px', height: '168px', transform: 'rotate(1deg)'  } },
+  { id: 8, src: '/Photos/IMG_5138.JPG',       style: { bottom: '35px', right: '4%',  width: '135px', height: '178px', transform: 'rotate(-2deg)' } },
 ]
 
 // Book-covers section: 4 scattered images (same idea as hero, fewer images)
 const ILLUSTRATION_IMAGES = [
-  { id: 1, style: { top: '40px',    left: '5%',   width: '170px', height: '225px', transform: 'rotate(-2deg)' } },
-  { id: 2, style: { bottom: '55px', left: '10%',  width: '155px', height: '205px', transform: 'rotate(2deg)'  } },
-  { id: 3, style: { top: '35px',    right: '5%',  width: '165px', height: '220px', transform: 'rotate(2deg)'  } },
-  { id: 4, style: { bottom: '50px', right: '10%', width: '158px', height: '210px', transform: 'rotate(-2deg)' } },
+  { id: 1, src: '/Illustrations/Untitled - 28 June 2023 19.00.58.jpg',      style: { top: '40px',    left: '5%',   width: '170px', height: '225px', transform: 'rotate(-2deg)' } },
+  { id: 2, src: '/Illustrations/Untitled (26) copy (2).jpg',                style: { bottom: '55px', left: '10%',  width: '155px', height: '205px', transform: 'rotate(2deg)'  } },
+  { id: 3, src: '/Illustrations/Untitled - 13 September 2024 07.41.36.jpg', style: { top: '35px',    right: '5%',  width: '165px', height: '220px', transform: 'rotate(2deg)'  } },
+  { id: 4, src: '/Illustrations/Untitled_Artwork.jpg',                       style: { bottom: '50px', right: '10%', width: '158px', height: '210px', transform: 'rotate(-2deg)' } },
 ]
 
 const CASE_STUDIES = [
-  { id: 1, label: 'Native Instruments' },
-  { id: 2, label: 'Sky'                },
-  { id: 3, label: 'Bauer Media Group'  },
+  { id: 1, label: 'Native Instruments', src: '/images/1.png',       logo: '/images/Native Instruments.png' },
+  { id: 2, label: 'Sky',                src: '/images/1.jpg',       logo: '/images/Sky.png'                },
+  { id: 3, label: 'Bauer Media Group',  src: '/images/Screen1.jpg', logo: '/images/BauerMedia.png'         },
 ]
 
 const TESTIMONIALS = [
@@ -64,12 +66,14 @@ export default function Home() {
         remaining space and centres the text in the visible area below the nav.
       */}
       <section className="relative overflow-hidden min-h-[700px] flex items-center justify-center pt-[112px] mb-[100px]">
-        {HERO_IMAGES.map(({ id, style }) => (
+        {HERO_IMAGES.map(({ id, src, style }) => (
           <div
             key={id}
-            className="absolute hidden lg:block rounded-rd-4 bg-surface-bg-highlight border border-border-primary"
+            className="absolute hidden lg:block rounded-rd-4 bg-surface-bg-highlight border border-border-primary overflow-hidden"
             style={style}
-          />
+          >
+            {src && <img src={src} alt="" className="w-full h-full object-cover" />}
+          </div>
         ))}
 
         {/* Text is a normal flex child — centred by parent flex */}
@@ -77,7 +81,11 @@ export default function Home() {
           <h2 className="font-heading text-h2 leading-h2 font-regular text-text-base text-center max-w-[500px]">
             Hi, I'm Martina.
             <br />
-            I'm a senior product designer and illustrator, based in London, UK.
+            I'm a{' '}
+            <Link to="/design" className="underline text-text-highlight">Senior Product Designer</Link>
+            {' '}and{' '}
+            <Link to="/illustration" className="underline text-text-highlight">illustrator</Link>
+            , based in London, UK.
           </h2>
         </div>
       </section>
@@ -88,59 +96,29 @@ export default function Home() {
         bg-blue-100 on the flex-1 div fills the full column height automatically.
         Right column: flex-1 images fill the column without buttons.
       */}
-      <section className="flex flex-col md:flex-row">
+      {/* ── Bio statements — centred H2, 100px side padding ─────────────────── */}
+      <section className="px-[20px] md:px-[100px] py-[100px] mb-[100px] text-center">
+        <h2 className="type-h2 text-text-base">
+          I specialise in <span className="text-text-highlight">end-to-end journeys</span> and{' '}
+          <span className="text-text-highlight">product strategy</span> for media
+          and creative platforms — across{' '}
+          <span className="text-text-highlight">TV, film, audio &amp; music production</span>.
+        </h2>
 
-        {/* Left — blue panel */}
-        <div className="flex-1 bg-blue-100 p-[50px]">
-          <p className="font-heading text-h2 leading-h2 font-regular text-text-base">
-            I specialise in end-to-end journeys and product strategy for media
-            and creative platforms — across TV, film, audio &amp; music
-            production.
-          </p>
+        <div className="my-sp-40 h-px bg-text-base opacity-20" />
 
-          <div className="my-sp-40 h-px bg-text-base opacity-20" />
+        <h2 className="type-h2 text-text-base">
+          I designed an app that resulted in{' '}
+          <span className="text-text-highlight">+100k installs</span> and{' '}
+          <span className="text-text-highlight">4.8★ iOS rating</span>.
+        </h2>
 
-          <p className="font-heading text-h2 leading-h2 font-regular text-text-base">
-            I designed an app that resulted in +100k installs and 4.8★ iOS
-            rating.
-          </p>
+        <div className="my-sp-40 h-px bg-text-base opacity-20" />
 
-          <div className="my-sp-40 h-px bg-text-base opacity-20" />
-
-          <p className="font-heading text-h2 leading-h2 font-regular text-text-base">
-            I am currently in charge of the design and product strategy of a
-            platform used by +650,000 users.
-          </p>
-        </div>
-
-        {/* Right — 3 case-study images, each flex-1 so they fill the column
-            to exactly match the blue panel height */}
-        <div className="hidden md:flex w-[45%] shrink-0 flex-col gap-sp-16 p-sp-40">
-          {CASE_STUDIES.map(({ id, label }) => (
-            <div
-              key={id}
-              className="flex-1 w-full rounded-rd-8 bg-surface-bg-highlight border border-border-primary flex items-center justify-center"
-            >
-              <span className="type-body-sm text-text-highlight opacity-40">
-                {label}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        {/* Mobile fallback — stacked below text */}
-        <div className="md:hidden flex flex-col gap-sp-16 p-sp-24">
-          {CASE_STUDIES.map(({ id, label }) => (
-            <div
-              key={id}
-              className="w-full aspect-video rounded-rd-8 bg-surface-bg-highlight border border-border-primary flex items-center justify-center"
-            >
-              <span className="type-body-sm text-text-highlight opacity-40">
-                {label}
-              </span>
-            </div>
-          ))}
-        </div>
+        <h2 className="type-h2 text-text-base">
+          I am currently in charge of the design and product strategy of a
+          platform used by <span className="text-text-highlight">+650,000 users</span>.
+        </h2>
       </section>
 
       {/* ── Book covers — centred H2 with 4 scattered images ─────────────────── */}
@@ -149,25 +127,29 @@ export default function Home() {
         Images are absolutely positioned; text is z-10 and centred.
       */}
       {/* flex items-center centres the text vertically within the image area */}
-      <section className="relative overflow-hidden min-h-[520px] py-[100px] px-[100px] border-t border-border-primary border-b flex items-center justify-center">
-        {ILLUSTRATION_IMAGES.map(({ id, style }) => (
+      <section className="relative overflow-hidden min-h-[520px] py-[100px] px-[20px] md:px-[100px] border-t border-border-primary border-b flex items-center justify-center">
+        {ILLUSTRATION_IMAGES.map(({ id, src, style }) => (
           <div
             key={id}
-            className="absolute hidden lg:block rounded-rd-4 bg-surface-bg-highlight border border-border-primary"
+            className="absolute hidden lg:block rounded-rd-4 bg-surface-bg-highlight border border-border-primary overflow-hidden"
             style={style}
-          />
+          >
+            {src && <img src={src} alt="" className="w-full h-full object-cover" />}
+          </div>
         ))}
 
         <div className="relative z-10">
           <h2 className="font-heading text-h2 leading-h2 font-regular text-text-base text-center max-w-[500px]">
-            I also love to create book covers &amp; narrative illustrations
+            I also love to create{' '}
+            <span className="text-text-highlight">book covers</span> &amp;{' '}
+            <span className="text-text-highlight">narrative illustrations</span>{' '}
             inspired by homes, interiors, and spaces.
           </h2>
         </div>
       </section>
 
       {/* ── Testimonials ─────────────────────────────────────────────────────── */}
-      <section className="py-[100px] px-[100px]">
+      <section className="py-[100px] px-[20px] md:px-[100px]">
         <h2 className="font-heading text-h2 leading-h2 font-regular text-text-base text-center mb-[50px]">
           What people are saying
         </h2>

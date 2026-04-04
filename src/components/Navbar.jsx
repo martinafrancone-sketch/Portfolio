@@ -10,7 +10,7 @@ const NAV_LINKS = [
 export default function Navbar() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-surface-bg-base">
-      <nav className="flex flex-col items-center gap-sp-8 py-sp-16">
+      <nav className="flex flex-col items-center gap-[24px] py-sp-16">
         {/* Row 1 — wordmark / logo */}
         <NavLink
           to="/"

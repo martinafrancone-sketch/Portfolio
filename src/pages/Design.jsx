@@ -51,6 +51,9 @@ export default function Design() {
                   title={project.title}
                   company={project.company}
                   to={project.to}
+                  image={project.image}
+                  imageContain={project.imageContain}
+                  containBackgroundClass={project.containBackgroundClass}
                 />
               ))}
             </div>

@@ -2,7 +2,19 @@ import { Link } from 'react-router-dom'
 import Button from './Button'
 
 // ProductCard — horizontal layout with image on the left and text on the right.
-export default function ProductCard({ title, company, year, to, className = '' }) {
+export default function ProductCard({
+  title,
+  company,
+  year,
+  to,
+  image,
+  logo,
+  imageContain = false,
+  /** When imageContain, background behind letterboxed image (e.g. match PNG matte colour). */
+  containBackgroundClass,
+  className = '',
+}) {
+  const containBg = containBackgroundClass ?? 'bg-surface-bg-highlight'
   return (
     <article
       className={[
@@ -11,11 +23,24 @@ export default function ProductCard({ title, company, year, to, className = '' }
         className,
       ].join(' ')}
     >
-      {/* Image — 45% width on desktop, full width on mobile */}
-      <div className="w-full md:w-[45%] shrink-0 aspect-video rounded-rd-8 overflow-hidden bg-surface-bg-highlight border border-border-primary">
-        <div className="w-full h-full flex items-center justify-center">
-          <span className="type-body-sm text-text-highlight opacity-40">Image</span>
-        </div>
+      {/* Image with optional company logo overlay */}
+      <div
+        className={`relative w-full shrink-0 rounded-rd-8 overflow-hidden border border-border-primary md:w-[591px] md:h-[397px] aspect-video md:aspect-auto ${imageContain ? `${containBg} flex items-center justify-center p-sp-40` : 'bg-surface-bg-highlight'}`}
+      >
+        {image
+          ? <img src={image} alt={title} className={`${imageContain ? 'max-w-full max-h-full object-contain' : 'w-full h-full object-cover'}`} />
+          : <div className="w-full h-full flex items-center justify-center">
+              <span className="type-body-sm text-text-highlight opacity-40">Image</span>
+            </div>
+        }
+        {logo && (
+          <img
+            src={logo}
+            alt=""
+            className="absolute top-sp-8 left-sp-8 object-contain rounded-[40px]"
+            style={{ width: '199px', height: '134px' }}
+          />
+        )}
       </div>
 
       {/* Text content */}
