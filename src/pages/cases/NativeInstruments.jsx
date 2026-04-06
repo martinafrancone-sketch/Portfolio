@@ -1,266 +1,394 @@
 import { Link } from 'react-router-dom'
 import Button from '../../components/Button'
-import Container from '../../components/Container'
+import {
+  CaseStudyContentColumn,
+  CaseStudyTitleDivider,
+  CaseStudyBigFigure,
+  CaseStudySmallFigure,
+  CaseStudyArrowCallout,
+  CaseStudyWhyImageRow,
+} from '../../components/CaseStudyLayout'
+import { CaseStudyPageShell } from '../../components/CaseStudySectionNav'
 
-// ── Meta ─────────────────────────────────────────────────────────────────────
-const META = [
-  { label: 'Company',  value: 'Native Instruments' },
-  { label: 'Role',     value: 'Senior Product Designer' },
-  { label: 'Timeline', value: 'Jul 2025 – Present' },
-  { label: 'Type',     value: 'Information architecture, Product strategy, UX design' },
+const NI_NAV = [
+  { id: 'overview', label: 'Overview & impact' },
+  { id: 'what-is-na', label: 'Context' },
+  { id: 'why-change', label: 'Problem' },
+  { id: 'understanding', label: 'Current structure' },
+  { id: 'hearing', label: 'User testing' },
+  { id: 'shaping', label: 'Information architecture' },
+  { id: 'validating', label: 'Validation' },
+  { id: 'final-results', label: 'Result & outcome' },
 ]
 
-const METRICS = [
-  { value: '+650k', label: 'Platform users' },
-  { value: '40%',   label: 'Improvement in navigation task success' },
-  { value: '200+',  label: 'Platform pages audited' },
-]
+const SCROLL_ANCHOR = 'scroll-mt-[min(148px,22vh)]'
 
-const PROCESS_STEPS = [
-  {
-    step: '01',
-    title: 'IA audit & heuristic review',
-    body: 'I began with a comprehensive information architecture audit of the existing platform — mapping 200+ pages, cataloguing all navigation patterns, and running a heuristic evaluation against Nielsen\'s 10 usability principles. This uncovered significant structural inconsistencies inherited from years of incremental product additions.',
-  },
-  {
-    step: '02',
-    title: 'User research & mental model mapping',
-    body: 'I ran qualitative interviews with 30 users across three distinct segments: beginners discovering music production for the first time, intermediate users building their setups, and professional producers using NI tools daily in live and studio contexts. Each segment had fundamentally different mental models of the platform.',
-  },
-  {
-    step: '03',
-    title: 'Card sorting & taxonomy validation',
-    body: 'I designed and ran both open and closed card sorting sessions with 45 participants. The results challenged many assumptions baked into the existing navigation — most notably, users organised content around their workflow and use case, not NI\'s product taxonomy.',
-  },
-  {
-    step: '04',
-    title: 'Tree testing the new structure',
-    body: 'Using the insights from card sorting, I proposed a new IA structured around user goals and workflows. I validated this with tree testing (Optimal Workshop), measuring task success rates and directness scores across 12 representative tasks for each user segment.',
-  },
-  {
-    step: '05',
-    title: 'Homepage concept design',
-    body: 'With a validated IA in place, I developed a new homepage concept designed to serve all three user segments from a single entry point. The design uses progressive disclosure and personalisation signals to surface the right content at the right time, without fragmenting the experience.',
-  },
-  {
-    step: '06',
-    title: 'Stakeholder alignment & roadmap',
-    body: 'I presented the new IA and homepage concept to a cross-functional leadership group spanning product, engineering, marketing, and brand. The proposal is now shaping the platform\'s Q3/Q4 2025 development roadmap.',
-  },
-]
+const NI_IMG = (filename) =>
+  `/images/Native%20Instruments/${encodeURIComponent(filename)}`
 
-const DELIVERABLES = [
-  'Full IA audit report with annotated findings',
-  'Card sorting study (45 participants, 3 user segments)',
-  'Tree testing validation report',
-  'Restructured platform IA — new navigation taxonomy',
-  'Homepage UX concept — wireframes and high-fidelity prototype',
-  'User mental model maps across 3 segments',
-  'Presentation for cross-functional leadership alignment',
-]
-
-// ── Component ─────────────────────────────────────────────────────────────────
-
-function SectionLabel({ children }) {
-  return (
-    <p className="type-body-sm text-text-highlight tracking-widest mb-[50px]">
-      {children}
-    </p>
-  )
+/** Order matches case study top → bottom (hero, what is NA, why ×2, …) */
+const ASSETS = {
+  hero: NI_IMG('1 2.png'),
+  whatIsNa: NI_IMG('1b.png'),
+  whyOne: NI_IMG('1b.png'),
+  whyTwo: NI_IMG('1c.png'),
+  understanding: NI_IMG('5.jpg'),
+  hearing1: NI_IMG('11.png'),
+  hearing2: NI_IMG('12.png'),
+  hearing3: NI_IMG('16.png'),
+  hearing4: NI_IMG('13.png'),
+  shaping1: NI_IMG('22.jpg'),
+  shaping2: NI_IMG('22b.jpg'),
+  validate1: NI_IMG('23.png'),
+  validate2: NI_IMG('24.png'),
+  validate3: NI_IMG('25.jpg'),
+  validate4: NI_IMG('26.png'),
+  final1: NI_IMG('29.png'),
+  final2: NI_IMG('30.png'),
+  final3: NI_IMG('34.png'),
 }
 
-function Divider() {
-  return <div className="h-px bg-border-primary opacity-40 my-sp-40" />
-}
+const WHY_CALLOUTS_A = [
+  'Lack of advanced search and filtering',
+  'Lack of products hierarchy & categorisation',
+  'Lack of personalisation',
+]
+
+const WHY_CALLOUTS_B = [
+  'Redundant tabs',
+  'Confusing terminology',
+  'Features & information are hidden',
+]
+
+const HEARING_INSIGHTS = [
+  'Users recognised the homepage as a place where to discover unowned products',
+  'They would want the ability to quickly access and manage their products, as well as discover new ones, from the homepage',
+  'The most important actions were defined as installing and uninstalling a product, checking updates, browsing products in their bundles, finding product offers',
+  'Users wanted search and settings to be always accessible',
+  'They recognised discover as the place to find unowned products',
+]
+
+const VALIDATION_ROWS = [
+  {
+    title: 'Adding a new product’s serial',
+    image: ASSETS.validate1,
+    callouts: [
+      'Apart from the “account icon”, the others were misinterpreted',
+      'Support was quickly found under “account”',
+      'Quick actions were noticed immediately and used for the task. After removing them, users were still able to find “add serial” in the library',
+    ],
+  },
+  {
+    title: 'Finding a new product for mastering',
+    image: ASSETS.validate2,
+    callouts: [
+      '“Discover” was instinctively used when looking for new products',
+      'The filters caused confusion. In particular, the different visual style and size caused users to miss either the top level or the sub-categories',
+    ],
+  },
+  {
+    title: 'Adding a product to the wishlist, and finding the wishlist from the homepage',
+    image: ASSETS.validate3,
+    callouts: [
+      'The wishlist button was quickly found in the PDP',
+      'The wishlist was found under “account”, but some users expected to find it under “library” as well',
+    ],
+  },
+  {
+    title: 'Finding new product updates',
+    image: ASSETS.validate4,
+    callouts: ['“Updates” were not found under the filters'],
+  },
+]
+
+const FINAL_BULLETS = [
+  [
+    'The “homepage” becomes a personalised space for recommendations',
+    'Flexible modules adapt to different user types and preferences',
+    'Navigation is simplified into 3 core areas: “home, library, discover”',
+    'A “quick actions” module allow fast access to key features',
+    'Search and top-right actions make information easier to find',
+    'Icons with labels reduce the cognitive load',
+  ],
+  [
+    'The “library” becomes the central place for managing owned products',
+    'Previously hidden features, like “updates” and “wishlist”, are visible as library sub-categories',
+  ],
+  [
+    '“Discover” focuses on exploring unowned or uninstalled products, with “top picks for you” and “browse” supporting different discovery styles',
+    'The design of the filters is simplified to be consistent, cohesive, and easy to navigate',
+  ],
+]
 
 export default function NativeInstruments() {
   return (
-    <>
-      {/* ── Hero ─────────────────────────────────────────────────────────────── */}
-      <section className="pt-[212px] pb-[100px]">
-        <Container>
-          <div className="flex flex-col gap-sp-24 max-w-[800px]">
-            <p className="type-body-sm text-text-highlight">Native Instruments · Senior Product Designer · Jul 2025 – Present</p>
-            <h2 className="font-heading text-h2 leading-h2 font-regular text-text-base">
+    <CaseStudyPageShell navItems={NI_NAV}>
+      {/* ── Hero ───────────────────────────────────────────────────────────── */}
+      <section id="overview" className={`pt-[212px] pb-[60px] ${SCROLL_ANCHOR}`}>
+        <div className="w-full">
+          <div className="flex flex-col items-center text-center gap-[44px]">
+            <h2 className="font-heading text-h2 leading-h2 font-regular text-text-base max-w-[900px]">
+              Native Access homepage &amp; IA concept
+            </h2>
+            <p className="type-body-md text-text-base">Native Instruments</p>
+          </div>
+
+          <CaseStudyContentColumn className="mt-[44px] gap-sp-24">
+            <CaseStudyBigFigure
+              src={ASSETS.hero}
+              alt="Native Access — homepage and information architecture concept"
+            />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-sp-16 md:gap-sp-8 items-start w-full">
+              <p className="type-body-md text-text-base md:text-left text-center">
+                Company: Native Instruments
+              </p>
+              <p className="type-body-md text-text-base text-center">Role: Senior Product Designer</p>
+              <p className="type-body-md text-text-base md:text-right text-center">
+                Timeframe: Nov 2025 – Jan 2026
+              </p>
+            </div>
+          </CaseStudyContentColumn>
+
+          <div className="w-full max-w-[1058px] mx-auto text-center py-[100px]">
+            <h2 className="font-heading text-h2 leading-h2 font-regular text-text-base max-w-[900px] mx-auto">
               This is how I redesigned a platform used by +650,000 users
             </h2>
           </div>
-        </Container>
+        </div>
       </section>
 
-      {/* ── Full-width case study image ───────────────────────────────────────── */}
-      <div className="w-full overflow-hidden">
-        <img
-          src="/images/case-study-ni.png"
-          alt="Native Instruments case study — platform IA and homepage redesign"
-          className="w-full h-auto object-cover"
-        />
-      </div>
-
-      {/* ── Meta strip ───────────────────────────────────────────────────────── */}
-      <section className="py-[100px] border-b border-border-primary">
-        <Container>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-[44px]">
-            {META.map(({ label, value }) => (
-              <div key={label} className="flex flex-col gap-sp-8">
-                <p className="type-body-sm text-text-highlight">{label}</p>
-                <p className="type-body-md text-text-base">{value}</p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* ── Metrics ──────────────────────────────────────────────────────────── */}
-      <section className="py-[100px] border-b border-border-primary">
-        <Container>
-          <SectionLabel>Impact</SectionLabel>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-[44px]">
-            {METRICS.map(({ value, label }) => (
-              <div key={label} className="flex flex-col gap-sp-8">
-                <p className="font-heading text-h2 leading-h2 font-regular text-text-highlight">{value}</p>
-                <p className="type-body-sm text-text-base">{label}</p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* ── Overview ─────────────────────────────────────────────────────────── */}
-      <section className="py-[100px] border-b border-border-primary">
-        <Container>
-          <div className="flex flex-col md:flex-row gap-[44px]">
-            <div className="md:w-[30%] shrink-0">
-              <SectionLabel>Overview</SectionLabel>
-            </div>
+      {/* ── What is Native Access? ──────────────────────────────────────────── */}
+      <section id="what-is-na" className={`pb-[100px] ${SCROLL_ANCHOR}`}>
+        <div className="w-full">
+          <CaseStudyContentColumn className="rounded-rd-8 bg-black-100 p-sp-40">
             <div className="flex flex-col gap-sp-24">
-              <p className="type-body-md text-text-base">
-                At Native Instruments, I joined as Senior Product Designer with responsibility for
-                the IA redesign and new homepage concept for NI's flagship platform — the central hub
-                used by 650,000+ music producers, DJs, and sound designers worldwide.
-              </p>
-              <p className="type-body-md text-text-base">
-                Native Instruments has grown from a pioneering software company into a complex ecosystem
-                of hardware, software, and online services. That growth created navigational complexity
-                that was increasingly at odds with the expectations of both new and experienced users.
-              </p>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* ── Challenge ────────────────────────────────────────────────────────── */}
-      <section className="py-[100px] border-b border-border-primary">
-        <Container>
-          <div className="flex flex-col md:flex-row gap-[44px]">
-            <div className="md:w-[30%] shrink-0">
-              <SectionLabel>The challenge</SectionLabel>
-            </div>
-            <div className="flex flex-col gap-sp-24">
-              <p className="type-body-md text-text-base">
-                The existing platform IA had grown organically over years, resulting in a fragmented
-                structure that reflected NI's internal product taxonomy rather than users' mental models.
-                Navigation comprehension was particularly poor for new users, who struggled to map
-                between the hardware they owned and the software they needed.
-              </p>
-              <p className="type-body-md text-text-base">
-                The challenge was to create a structure that could serve three fundamentally different
-                user segments — from curious beginners to seasoned professionals with deeply established
-                workflows — without creating three separate experiences.
-              </p>
-              <div className="mt-sp-16 p-sp-40 bg-surface-bg-highlight rounded-rd-8 border border-border-primary">
-                <p className="type-body-md text-text-highlight italic">
-                  "I know what I need, but I can never find where to get it."
-                </p>
-                <p className="type-body-sm text-text-highlight mt-sp-16">— Professional producer, card sorting participant</p>
+              <div className="flex flex-col gap-sp-16">
+                <h2 className="type-h2 text-text-base">What is Native Access?</h2>
+                <CaseStudyTitleDivider />
               </div>
+              <p className="type-body-md text-text-base">
+                Native Instruments is a leading company creating software and hardware for music production,
+                audio engineering, and DJing. Native Access (NA) is the installer app used by customers to
+                install, update, and manage their products.
+              </p>
             </div>
-          </div>
-        </Container>
+            <CaseStudyBigFigure src={ASSETS.whatIsNa} alt="Native Access product context" />
+          </CaseStudyContentColumn>
+        </div>
       </section>
 
-      {/* ── Process ──────────────────────────────────────────────────────────── */}
-      <section className="py-[100px] border-b border-border-primary">
-        <Container>
-          <SectionLabel>My process</SectionLabel>
-          <div className="flex flex-col gap-[44px]">
-            {PROCESS_STEPS.map(({ step, title, body }, idx) => (
-              <div key={step}>
-                {idx > 0 && <Divider />}
-                <div className="flex flex-col md:flex-row gap-[44px]">
-                  <div className="md:w-[120px] shrink-0">
-                    <p className="font-heading text-h3 leading-h3 font-regular text-text-highlight opacity-40">
-                      {step}
-                    </p>
-                  </div>
-                  <div className="flex flex-col gap-sp-16">
-                    <h3 className="type-h3 text-text-base">{title}</h3>
-                    <p className="type-body-md text-text-highlight">{body}</p>
+      {/* ── Why this needed to change ───────────────────────────────────────── */}
+      <section id="why-change" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+        <div className="w-full">
+          <CaseStudyContentColumn className="!gap-[44px]">
+            <div className="flex flex-col gap-sp-24">
+              <div className="flex flex-col gap-sp-16">
+                <h2 className="type-h2 text-text-base">Why this needed to change</h2>
+                <CaseStudyTitleDivider />
+              </div>
+              <ul className="type-body-md text-text-base flex flex-col gap-sp-16 list-disc pl-sp-24 marker:text-text-highlight">
+                <li>
+                  From a user perspective, information was hard to find due to the amount of content and
+                  confusing terminology.
+                </li>
+                <li>
+                  From a business perspective, Native Access lacked product discovery, limiting
+                  opportunities to increase sales while managing an ever-growing product library.
+                </li>
+              </ul>
+            </div>
+
+            <div className="flex flex-col gap-[100px] w-full">
+              <CaseStudyWhyImageRow src={ASSETS.whyOne} alt="Current Native Access experience" callouts={WHY_CALLOUTS_A} />
+              <CaseStudyWhyImageRow src={ASSETS.whyTwo} alt="Native Access UI pain points" callouts={WHY_CALLOUTS_B} />
+            </div>
+
+            <div className="rounded-rd-8 border border-border-primary p-sp-40">
+              <p className="type-body-md text-text-base">
+                The vision was to move Native Access beyond being “just an installer” by redesigning the
+                homepage and information architecture to support engagement, revenue generation, and
+                easier product management and discovery.
+              </p>
+            </div>
+          </CaseStudyContentColumn>
+        </div>
+      </section>
+
+      {/* ── Understanding the current structure ─────────────────────────────── */}
+      <section id="understanding" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+        <div className="w-full">
+          <CaseStudyContentColumn>
+            <div className="flex flex-col gap-sp-24">
+              <div className="flex flex-col gap-sp-16">
+                <h2 className="type-h2 text-text-base">Understanding the current structure</h2>
+                <CaseStudyTitleDivider />
+              </div>
+              <p className="type-body-md text-text-base">
+                I mapped the existing site structure and key user tasks to visualise how content and
+                actions were organised, and where friction was.
+              </p>
+            </div>
+            <CaseStudyBigFigure src={ASSETS.understanding} alt="Existing site structure mapping" />
+          </CaseStudyContentColumn>
+        </div>
+      </section>
+
+      {/* ── Hearing it from users ─────────────────────────────────────────────── */}
+      <section id="hearing" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+        <div className="w-full">
+          <CaseStudyContentColumn className="!gap-[44px]">
+            <div className="flex flex-col gap-sp-24">
+              <div className="flex flex-col gap-sp-16">
+                <h2 className="type-h2 text-text-base">Hearing it from users</h2>
+                <CaseStudyTitleDivider />
+              </div>
+              <p className="type-body-md text-text-base">
+                I conducted initial user interviews using a card-sorting exercise, asking users to assign
+                actions to different pages or areas. Follow-up questions helped clarify expectations and
+                mental models for each section of the app.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-[100px] gap-y-[100px] w-full max-w-[1124px] mx-auto">
+              {[ASSETS.hearing1, ASSETS.hearing2, ASSETS.hearing3, ASSETS.hearing4].map((src, i) => (
+                <CaseStudySmallFigure key={src} src={src} alt={`User testing session ${i + 1}`} />
+              ))}
+            </div>
+
+            <div className="rounded-rd-8 border border-border-primary p-sp-40">
+              <ul className="type-body-md text-text-base flex flex-col gap-sp-16 list-disc pl-sp-24 marker:text-text-highlight">
+                {HEARING_INSIGHTS.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </CaseStudyContentColumn>
+        </div>
+      </section>
+
+      {/* ── Information architecture ───────────────────────────────────────── */}
+      <section id="shaping" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+        <div className="w-full">
+          <CaseStudyContentColumn>
+            <div className="flex flex-col gap-sp-24">
+              <div className="flex flex-col gap-sp-16">
+                <h2 className="type-h2 text-text-base">Information architecture</h2>
+                <CaseStudyTitleDivider />
+              </div>
+              <p className="type-body-md text-text-base">
+                I conducted initial user interviews using a card-sorting exercise, asking users to assign
+                actions to different pages or areas. Follow-up questions helped clarify expectations and
+                mental models for each section of the app.
+              </p>
+            </div>
+            <div className="flex flex-col gap-[100px]">
+              <CaseStudyBigFigure src={ASSETS.shaping2} alt="Structure exploration 2" />
+              <CaseStudyBigFigure src={ASSETS.shaping1} alt="Structure exploration 1" />
+            </div>
+          </CaseStudyContentColumn>
+        </div>
+      </section>
+
+      {/* ── Validating the direction ────────────────────────────────────────── */}
+      <section id="validating" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+        <div className="w-full">
+          <CaseStudyContentColumn>
+            <div className="flex flex-col gap-sp-24">
+              <div className="flex flex-col gap-sp-16">
+                <h2 className="type-h2 text-text-base">Validating the direction</h2>
+                <CaseStudyTitleDivider />
+              </div>
+              <p className="type-body-md text-text-base">
+                I tested the selected design through a final round of user interviews using an interactive
+                prototype. The direction was chosen in collaboration with stakeholders, product managers,
+                and engineers, incorporating continuous feedback throughout.
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-[100px] w-full">
+              {VALIDATION_ROWS.map((row) => (
+                <div key={row.title} className="flex flex-col gap-sp-24 w-full">
+                  <h3 className="type-h3 text-text-base">{row.title}</h3>
+                  <div className="flex flex-col xl:flex-row gap-y-[100px] xl:gap-y-0 xl:gap-x-[44px] items-start w-full">
+                    <div className="w-full min-w-0 xl:flex-1">
+                      <CaseStudyBigFigure src={row.image} alt="" />
+                    </div>
+                    <div className="flex flex-col gap-sp-16 w-full xl:w-[300px] xl:shrink-0 xl:pt-sp-8">
+                      {row.callouts.map((c) => (
+                        <CaseStudyArrowCallout key={c}>{c}</CaseStudyArrowCallout>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* ── Image grid ───────────────────────────────────────────────────────── */}
-      <section className="py-[100px] border-b border-border-primary">
-        <Container>
-          <SectionLabel>Design work</SectionLabel>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-[44px]">
-            {[
-              'IA audit — existing structure',
-              'New IA — restructured taxonomy',
-              'Homepage concept — wireframe',
-              'Homepage concept — high fidelity',
-            ].map((label) => (
-              <div
-                key={label}
-                className="aspect-video rounded-rd-8 bg-surface-bg-highlight border border-border-primary flex items-center justify-center"
-              >
-                <span className="type-body-sm text-text-highlight opacity-40">{label}</span>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* ── Deliverables ─────────────────────────────────────────────────────── */}
-      <section className="py-[100px] border-b border-border-primary">
-        <Container>
-          <div className="flex flex-col md:flex-row gap-[44px]">
-            <div className="md:w-[30%] shrink-0">
-              <SectionLabel>Key deliverables</SectionLabel>
-            </div>
-            <ul className="flex flex-col gap-sp-16">
-              {DELIVERABLES.map((item) => (
-                <li key={item} className="flex items-start gap-sp-16">
-                  <span className="type-body-sm text-text-highlight mt-1 shrink-0">—</span>
-                  <p className="type-body-md text-text-base">{item}</p>
-                </li>
               ))}
-            </ul>
-          </div>
-        </Container>
+            </div>
+          </CaseStudyContentColumn>
+        </div>
       </section>
 
-      {/* ── Navigation ───────────────────────────────────────────────────────── */}
+      {/* ── Final results ───────────────────────────────────────────────────── */}
+      <section id="final-results" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+        <div className="w-full">
+          <CaseStudyContentColumn>
+            <div className="flex flex-col gap-sp-16">
+              <h2 className="type-h2 text-text-base">Final results</h2>
+              <CaseStudyTitleDivider />
+            </div>
+            <div className="flex flex-col gap-[100px]">
+              {[ASSETS.final1, ASSETS.final2, ASSETS.final3].map((src, idx) => (
+                <div
+                  key={src}
+                  className="flex flex-col xl:flex-row gap-y-[100px] xl:gap-y-0 xl:gap-x-[44px] items-start w-full"
+                >
+                  <div className="w-full min-w-0 xl:flex-1">
+                    <CaseStudyBigFigure src={src} alt={`Final concept ${idx + 1}`} />
+                  </div>
+                  <ul className="type-body-md text-text-base flex flex-col gap-sp-12 list-disc pl-sp-24 marker:text-text-highlight w-full xl:w-[300px] xl:shrink-0 xl:pt-sp-8">
+                    {FINAL_BULLETS[idx].map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </CaseStudyContentColumn>
+        </div>
+      </section>
+
+      {/* ── Outcome & next steps ────────────────────────────────────────────── */}
+      <section id="outcome" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+        <div className="w-full">
+          <CaseStudyContentColumn>
+            <div className="flex flex-col gap-sp-24">
+              <div className="flex flex-col gap-sp-16">
+                <h2 className="type-h2 text-text-base">Outcome &amp; next steps</h2>
+                <CaseStudyTitleDivider />
+              </div>
+              <p className="type-body-md text-text-base">
+                While the concept has not yet been implemented, it was tested multiple times with users and
+                validated through task completion, clarity, and confidence, by consistently showing faster,
+                more intuitive journeys.
+              </p>
+            </div>
+            <h3 className="type-h3 text-text-base">
+              The new information architecture means clearer and faster navigation for +650,000 users
+            </h3>
+          </CaseStudyContentColumn>
+        </div>
+      </section>
+
       <section className="py-[100px]">
-        <Container>
-          <div className="flex flex-col md:flex-row items-center justify-between gap-sp-24">
+        <div className="w-full">
+          <div className="max-w-[1058px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-sp-24">
             <Button as={Link} to="/design/sky" variant="deselected">
               ← Sky
-            </Button>
-            <Button as={Link} to="/design" variant="deselected">
-              All case studies
             </Button>
             <Button as={Link} to="/design/bauer-media" variant="deselected">
               Bauer Media →
             </Button>
           </div>
-        </Container>
+        </div>
       </section>
-    </>
+    </CaseStudyPageShell>
   )
 }

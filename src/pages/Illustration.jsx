@@ -34,7 +34,7 @@ export default function Illustration() {
                 <h2 className="type-h2 text-text-base mb-[50px]">{section.title}</h2>
 
                 {/* Left-aligned image grid — starts flush with the section title */}
-                <div className="flex flex-wrap justify-start gap-x-[44px] gap-y-[50px]">
+                <div className="flex flex-wrap justify-center gap-x-[44px] gap-y-[50px]">
                   {section.images.map((img) => {
                     const inner = (
                       <>

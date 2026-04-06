@@ -64,7 +64,7 @@ export default function About() {
     <>
       <section className="pt-[212px]">
         <Container>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-[44px] pb-[50px]">
+          <div className="grid grid-cols-1 md:grid-cols-2 md:items-stretch gap-[44px] pb-[50px]">
             <div className="min-w-0 max-w-[600px]">
               <h2 className="font-heading text-h2 leading-h2 font-regular text-text-base">
                 I'm a <span className="text-text-highlight">Senior Product Designer</span> specialised in{' '}
@@ -93,23 +93,25 @@ export default function About() {
               </p>
             </div>
 
-            {/* Sticky for full bio scroll; top clears fixed navbar; object-contain keeps portrait fully visible */}
-            <div className="hidden md:flex md:sticky md:top-[112px] h-full min-h-0 min-w-0 items-start justify-end">
-              <div className="w-full max-w-[400px] max-h-[min(400px,calc(100vh-112px))] aspect-square rounded-rd-8 overflow-hidden shrink-0 bg-surface-bg-highlight flex items-center justify-center">
-                <img
-                  src="/Photos/68bcd563-b099-4eb4-8d18-d047178c1253.jpg"
-                  alt="Martina Francone"
-                  className="max-w-full max-h-full w-full h-full object-contain"
-                />
+            {/* Sticky portrait: stays in view while the bio column scrolls (row height = text column). */}
+            <div className="hidden md:block min-w-0">
+              <div className="sticky top-[112px] flex justify-end">
+                <div className="relative w-full max-w-[400px] max-h-[min(400px,calc(100vh-112px))] aspect-square rounded-rd-8 overflow-hidden shrink-0 bg-surface-bg-highlight">
+                  <img
+                    src="/Photos/68bcd563-b099-4eb4-8d18-d047178c1253.jpg"
+                    alt="Martina Francone"
+                    className="absolute inset-0 h-full w-full object-cover object-center scale-[1.08]"
+                  />
+                </div>
               </div>
             </div>
 
             <div className="md:hidden flex justify-center col-span-full pt-sp-24 pb-sp-24">
-              <div className="w-full aspect-square max-w-[400px] rounded-rd-8 overflow-hidden bg-surface-bg-highlight flex items-center justify-center">
+              <div className="relative w-full aspect-square max-w-[400px] rounded-rd-8 overflow-hidden bg-surface-bg-highlight">
                 <img
                   src="/Photos/68bcd563-b099-4eb4-8d18-d047178c1253.jpg"
                   alt="Martina Francone"
-                  className="max-w-full max-h-full w-full h-full object-contain"
+                  className="absolute inset-0 h-full w-full object-cover object-center scale-[1.08]"
                 />
               </div>
             </div>

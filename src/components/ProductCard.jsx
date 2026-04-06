@@ -12,6 +12,8 @@ export default function ProductCard({
   imageContain = false,
   /** When imageContain, background behind letterboxed image (e.g. match PNG matte colour). */
   containBackgroundClass,
+  /** Extra classes on the <img> when imageContain (e.g. scale) so the art fills the frame. */
+  containImageClassName = '',
   className = '',
 }) {
   const containBg = containBackgroundClass ?? 'bg-surface-bg-highlight'
@@ -25,10 +27,20 @@ export default function ProductCard({
     >
       {/* Image with optional company logo overlay */}
       <div
-        className={`relative w-full shrink-0 rounded-rd-8 overflow-hidden border border-border-primary md:w-[591px] md:h-[397px] aspect-video md:aspect-auto ${imageContain ? `${containBg} flex items-center justify-center p-sp-40` : 'bg-surface-bg-highlight'}`}
+        className={`relative w-full shrink-0 rounded-rd-8 overflow-hidden border border-border-primary md:w-[591px] md:h-[397px] aspect-video md:aspect-auto ${imageContain ? `${containBg} flex items-center justify-center p-sp-24` : 'bg-surface-bg-highlight'}`}
       >
         {image
-          ? <img src={image} alt={title} className={`${imageContain ? 'max-w-full max-h-full object-contain' : 'w-full h-full object-cover'}`} />
+          ? (
+              <img
+                src={image}
+                alt={title}
+                className={
+                  imageContain
+                    ? ['max-w-full max-h-full object-contain origin-center', containImageClassName].filter(Boolean).join(' ')
+                    : 'w-full h-full object-cover'
+                }
+              />
+            )
           : <div className="w-full h-full flex items-center justify-center">
               <span className="type-body-sm text-text-highlight opacity-40">Image</span>
             </div>

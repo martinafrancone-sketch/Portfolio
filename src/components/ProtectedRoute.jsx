@@ -45,7 +45,7 @@ export default function ProtectedRoute({ children }) {
             {error && (
               <p className="type-body-sm text-red-500">Incorrect password. Try again.</p>
             )}
-            <Button type="submit" variant="selected" className="w-full">
+            <Button type="submit" variant="selected" className="self-center">
               Unlock
             </Button>
           </form>
