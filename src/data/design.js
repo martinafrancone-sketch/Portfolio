@@ -27,7 +27,10 @@ export const workProjects = [
 export const experiments = [
   {
     id: 1,
-    title: 'This is how I vibe coded this portfolio',
-    company: 'This portfolio — built with React, Vite, and Tailwind, coded alongside AI.',
+    title: 'My first experiment with coding and AI was vibe coding this portfolio website',
+    company: 'I built it with Cursor, using React, Vite, and Tailwind.',
+    image: '/images/Cursor.png',
+    imageContain: true,
+    containBackgroundClass: 'bg-[#161616]',
   },
 ]

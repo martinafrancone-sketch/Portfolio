@@ -14,9 +14,11 @@ export default function Navbar() {
         {/* Row 1 — wordmark / logo */}
         <NavLink
           to="/"
-          className="font-body text-h3 leading-h3 font-semibold text-text-highlight"
+          className="text-center outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-bg-base rounded-rd-4"
         >
-          Martina Francone
+          <h2 className="font-body text-h3 leading-h3 font-semibold text-brand-accent">
+            Martina Francone
+          </h2>
         </NavLink>
 
         {/* Row 2 — navigation items as buttons */}

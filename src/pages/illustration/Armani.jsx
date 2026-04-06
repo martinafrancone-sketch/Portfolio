@@ -24,19 +24,18 @@ export default function Armani() {
             ← Illustration
           </Link>
 
-          {/* Image grid */}
-          <div className="flex flex-wrap justify-start gap-x-[44px] gap-y-[50px]">
+          {/* Mobile: one image per row, scroll vertically; desktop: centred wrap */}
+          <div className="flex flex-col items-center gap-y-[50px] md:flex-row md:flex-wrap md:justify-center md:gap-x-[44px] md:gap-y-[50px]">
             {IMAGES.map((img) => (
               <div
                 key={img.id}
-                className="rounded-rd-4 overflow-hidden bg-surface-bg-highlight shrink-0"
-                style={{ width: '247px', height: '353px' }}
+                className="h-[353px] w-full max-w-[247px] shrink-0 overflow-hidden rounded-rd-4 bg-surface-bg-highlight md:w-[247px]"
               >
                 {img.src && (
                   <img
                     src={img.src}
                     alt={img.alt}
-                    className="w-full h-full object-cover"
+                    className="size-full object-cover"
                   />
                 )}
               </div>

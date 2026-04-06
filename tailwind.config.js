@@ -22,6 +22,10 @@ export default {
           100: '#161616',
           200: '#0A0809',
         },
+        /** Accent — logo, key dividers, highlighted home bio */
+        brand: {
+          accent: '#333E8B',
+        },
         // Semantic – Border
         border: {
           primary: '#E1E1E1',

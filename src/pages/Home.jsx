@@ -66,19 +66,22 @@ export default function Home() {
         pt-[112px] = navbar height, so flex items-center distributes the
         remaining space and centres the text in the visible area below the nav.
       */}
-      <section className="relative overflow-hidden min-h-[700px] flex items-center justify-center pt-[112px] mb-[100px]">
-        {HERO_IMAGES.map(({ id, src, style }) => (
-          <div
-            key={id}
-            className="absolute hidden lg:block rounded-rd-4 bg-surface-bg-highlight border border-border-primary overflow-hidden"
-            style={style}
-          >
-            {src && <img src={src} alt="" className="w-full h-full object-cover" />}
-          </div>
-        ))}
+      <section className="relative mb-0 overflow-hidden lg:mb-[100px] lg:min-h-[calc(100svh-112px)]">
+        {/* Desktop — full collage, absolute; headline centered in this frame */}
+        <div className="pointer-events-none absolute inset-0 hidden overflow-hidden lg:block">
+          {HERO_IMAGES.map(({ id, src, style }) => (
+            <div
+              key={id}
+              className="absolute rounded-rd-4 bg-surface-bg-highlight border border-border-primary overflow-hidden"
+              style={style}
+            >
+              {src && <img src={src} alt="" className="w-full h-full object-cover" />}
+            </div>
+          ))}
+        </div>
 
-        {/* Centred headline — Container keeps 100px gutters; inner centres within padded band */}
-        <Container className="relative z-10 flex justify-center pointer-events-none">
+        {/* Headline — mobile first in flow; desktop centred in hero height */}
+        <Container className="relative z-10 flex min-h-0 justify-center pointer-events-none pt-[calc(112px+100px)] pb-[100px] lg:absolute lg:inset-0 lg:min-h-0 lg:pt-0 lg:pb-0 lg:flex lg:items-center lg:justify-center">
           <div className="pointer-events-auto">
             <h2 className="font-heading text-h2 leading-h2 font-regular text-text-base text-center max-w-[500px]">
               Hi, I'm Martina.
@@ -86,11 +89,35 @@ export default function Home() {
               I'm a{' '}
               <Link to="/design" className="underline text-text-highlight">Senior Product Designer</Link>
               {' '}and{' '}
-              <Link to="/illustration" className="underline text-text-highlight">illustrator</Link>
+              <Link to="/illustration" className="underline text-text-highlight">Illustrator</Link>
               , based in London, UK.
             </h2>
           </div>
         </Container>
+
+        {/* Mobile — three photos in a row below headline */}
+        <div className="relative z-10 flex flex-nowrap justify-center gap-x-sp-12 px-sp-16 pb-0 lg:hidden">
+          {[1, 2, 5].map((id) => {
+            const item = HERO_IMAGES.find((h) => h.id === id)
+            if (!item?.src) return null
+            const rotations = { 1: '-rotate-3', 2: 'rotate-2', 5: '-rotate-2' }
+            return (
+              <div
+                key={id}
+                className={`shrink-0 w-[30%] max-w-[108px] aspect-[3/4] overflow-hidden rounded-rd-4 border border-border-primary bg-surface-bg-highlight shadow-lg ${rotations[id] ?? ''}`}
+              >
+                <img src={item.src} alt="" className="size-full object-cover" />
+              </div>
+            )
+          })}
+        </div>
+
+        {/* Divider after hero intro (+ mobile photos); sits at hero foot on desktop */}
+        <div className="relative z-20 mt-[100px] w-full lg:absolute lg:bottom-0 lg:left-0 lg:right-0 lg:mt-0 lg:pb-sp-40">
+          <Container>
+            <div className="h-px w-full bg-brand-accent opacity-90" aria-hidden />
+          </Container>
+        </div>
       </section>
 
       {/* ── Blue bio + case-study images ─────────────────────────────────────── */}
@@ -102,28 +129,24 @@ export default function Home() {
       {/* ── Bio statements — centred H2, 100px side padding ─────────────────── */}
       <section className="py-[100px] mb-[100px]">
         <Container>
-          <div className="text-center">
-            <h2 className="type-h2 text-text-base">
-              I specialise in <span className="text-text-highlight">end-to-end journeys</span> and{' '}
-              <span className="text-text-highlight">product strategy</span> for media
-              and creative platforms — across{' '}
-              <span className="text-text-highlight">TV, film, audio &amp; music production</span>.
-            </h2>
+          <div className="mx-auto flex max-w-[860px] flex-col items-stretch gap-sp-40 text-center text-brand-accent">
+            <p className="type-h2">
+              I specialise in end-to-end journeys and product strategy for media and creative platforms —
+              across TV, film, audio &amp; music production.
+            </p>
 
-            <div className="my-sp-40 h-px bg-text-base opacity-20" />
+            <div className="h-px w-full shrink-0 bg-brand-accent opacity-90" />
 
-            <h2 className="type-h2 text-text-base">
-              I designed an app that resulted in{' '}
-              <span className="text-text-highlight">+100k installs</span> and{' '}
-              <span className="text-text-highlight">4.8★ iOS rating</span>.
-            </h2>
+            <p className="type-h2">
+              I designed an app that resulted in +100k installs and 4.8★ iOS rating.
+            </p>
 
-            <div className="my-sp-40 h-px bg-text-base opacity-20" />
+            <div className="h-px w-full shrink-0 bg-brand-accent opacity-90" />
 
-            <h2 className="type-h2 text-text-base">
-              I am currently in charge of the design and product strategy of a
-              platform used by <span className="text-text-highlight">+650,000 users</span>.
-            </h2>
+            <p className="type-h2">
+              I am currently in charge of the design and product strategy of a platform used by +650,000
+              users.
+            </p>
           </div>
         </Container>
       </section>
