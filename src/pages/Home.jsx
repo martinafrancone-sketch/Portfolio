@@ -57,7 +57,7 @@ const TESTIMONIALS = [
 export default function Home() {
   return (
     <>
-      {/* ── Hero — scattered images around centred H2 ────────────────────────── */}
+      {/* ── Hero — scattered images around centred H1 ────────────────────────── */}
       {/*
         mb-[100px] → 100px gap to the blue section below.
         Top images start at top-[212px] → 100px below the ~112px sticky navbar.
@@ -80,10 +80,10 @@ export default function Home() {
           ))}
         </div>
 
-        {/* Headline — mobile first in flow; desktop centred in hero height */}
-        <Container className="relative z-10 flex min-h-0 justify-center pointer-events-none pt-[calc(112px+100px)] pb-[100px] lg:absolute lg:inset-0 lg:min-h-0 lg:pt-0 lg:pb-0 lg:flex lg:items-center lg:justify-center">
-          <div className="pointer-events-auto">
-            <h2 className="font-heading text-h2 leading-h2 font-regular text-text-base text-center max-w-[500px]">
+        {/* Headline — mobile first in flow; desktop: H1 centred in collage (vert + horiz) */}
+        <Container className="relative z-10 flex min-h-0 justify-center pointer-events-none pt-[calc(112px+100px)] pb-[100px] lg:absolute lg:inset-0 lg:min-h-0 lg:w-full lg:pt-0 lg:pb-0 lg:flex lg:items-center lg:justify-center">
+          <div className="pointer-events-auto mx-auto w-full max-w-[min(100%,640px)] text-center">
+            <h1 className="type-h1 text-text-base">
               Hi, I'm Martina.
               <br />
               I'm a{' '}
@@ -91,7 +91,7 @@ export default function Home() {
               {' '}and{' '}
               <Link to="/illustration" className="underline text-text-highlight">Illustrator</Link>
               , based in London, UK.
-            </h2>
+            </h1>
           </div>
         </Container>
 
@@ -110,13 +110,6 @@ export default function Home() {
               </div>
             )
           })}
-        </div>
-
-        {/* Divider after hero intro (+ mobile photos); sits at hero foot on desktop */}
-        <div className="relative z-20 mt-[100px] w-full lg:absolute lg:bottom-0 lg:left-0 lg:right-0 lg:mt-0 lg:pb-sp-40">
-          <Container>
-            <div className="h-px w-full bg-brand-accent opacity-90" aria-hidden />
-          </Container>
         </div>
       </section>
 
