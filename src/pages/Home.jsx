@@ -3,18 +3,38 @@ import Container, { PageColumns } from '../components/Container'
 
 // ── Data ─────────────────────────────────────────────────────────────────────
 
-// Hero: 8 scattered images — top images start at 212px (100px below the ~112px navbar)
+/**
+ * Hero images — distributed around the centred text block.
+ * The section min-height is calc(100svh - 112px). Images are spread so
+ * roughly equal numbers sit above, beside, and below the headline.
+ *
+ * Left side  (3 images): top-left, mid-left, bottom-left
+ * Right side (3 images): top-right, mid-right, bottom-right
+ * Flanking   (2 images): one centred-high, one centred-low
+ *
+ * All positions use %, vh-relative values, or pixel offsets that avoid
+ * the central ~340 px wide safe-zone reserved for the headline.
+ */
+// Hero images — distributed around the centred text block.
+// All top-positioned images use calc(112px + offset) so they are
+// guaranteed to clear the fixed navbar (112px tall) at any viewport height.
 const HERO_IMAGES = [
-  // Left cluster
-  { id: 1, src: '/Photos/DSC05133.jpg',      style: { top: '215px',   left: '5%',   width: '115px', height: '155px', transform: 'rotate(-3deg)' } },
-  { id: 2, src: '/Photos/IMG_7646.jpg',                       style: { top: '212px',   left: '17%',  width: '140px', height: '185px', transform: 'rotate(2deg)'  } },
-  { id: 3, src: '/Photos/IMG_2979.JPG',                style: { bottom: '90px', left: '4%',   width: '150px', height: '198px', transform: 'rotate(-1deg)' } },
-  { id: 4, src: '/Photos/f604af80-7174-4c84-9985-aede365e134d.JPG', style: { bottom: '40px', left: '18%',  width: '128px', height: '170px', transform: 'rotate(3deg)'  } },
-  // Right cluster
-  { id: 5, src: '/Illustrations/IMG_5223.jpg',         style: { top: '212px',   right: '18%', width: '125px', height: '165px', transform: 'rotate(-2deg)' } },
-  { id: 6, src: '/Photos/portfolio-photo.jpg',         style: { top: '218px',   right: '4%',  width: '138px', height: '182px', transform: 'rotate(3deg)'  } },
-  { id: 7, src: '/Photos/IMG_6637.jpeg',                               style: { bottom: '80px', right: '18%', width: '125px', height: '168px', transform: 'rotate(1deg)'  } },
-  { id: 8, src: '/Photos/IMG_5138.JPG',       style: { bottom: '35px', right: '4%',  width: '135px', height: '178px', transform: 'rotate(-2deg)' } },
+  // Far left — upper
+  { id: 1, src: '/Photos/DSC05133.jpg',      style: { top: 'calc(112px + 24px)', left: '3%',   width: '115px', height: '155px', transform: 'rotate(-3deg)'  } },
+  // Far left — lower
+  { id: 3, src: '/Photos/IMG_2979.JPG',      style: { bottom: '14%',             left: '2%',   width: '150px', height: '198px', transform: 'rotate(-1deg)'  } },
+  // Inner left — vertically centred beside headline
+  { id: 2, src: '/Photos/IMG_7646.jpg',      style: { top: '50%',                left: '14%',  width: '130px', height: '172px', transform: 'translateY(-50%) rotate(2deg)' } },
+  // Inner left — lower cluster
+  { id: 4, src: '/Photos/f604af80-7174-4c84-9985-aede365e134d.JPG', style: { bottom: '10%', left: '17%', width: '120px', height: '160px', transform: 'rotate(3deg)' } },
+  // Far right — upper
+  { id: 6, src: '/Photos/portfolio-photo.jpg', style: { top: 'calc(112px + 20px)', right: '2%',  width: '138px', height: '182px', transform: 'rotate(3deg)'   } },
+  // Far right — lower
+  { id: 8, src: '/Photos/IMG_5138.JPG',        style: { bottom: '10%',             right: '2%',  width: '135px', height: '178px', transform: 'rotate(-2deg)'  } },
+  // Inner right — vertically centred beside headline
+  { id: 5, src: '/Illustrations/IMG_5223.jpg', style: { top: '50%',                right: '14%', width: '125px', height: '165px', transform: 'translateY(-50%) rotate(-2deg)' } },
+  // Inner right — top-adjacent
+  { id: 7, src: '/Photos/IMG_6637.jpeg',        style: { top: 'calc(112px + 12px)', right: '17%', width: '118px', height: '158px', transform: 'rotate(1deg)'   } },
 ]
 
 // Book-covers section: 4 scattered images (same idea as hero, fewer images)
@@ -57,17 +77,15 @@ const TESTIMONIALS = [
 export default function Home() {
   return (
     <>
-      {/* ── Hero — scattered images around centred H1 ────────────────────────── */}
+      {/* ── Hero — 8 images scattered around centred headline ───────────────── */}
       {/*
-        mb-[100px] → 100px gap to the blue section below.
-        Top images start at top-[212px] → 100px below the ~112px sticky navbar.
+        Section height = 100svh minus the fixed navbar (112px).
+        Images are absolute within this frame; headline is flex-centred.
+        Below the section: 100px gap → divider → 100px gap → bio.
       */}
-      {/*
-        pt-[112px] = navbar height, so flex items-center distributes the
-        remaining space and centres the text in the visible area below the nav.
-      */}
-      <section className="relative mb-0 overflow-hidden lg:mb-[100px] lg:min-h-[calc(100svh-112px)]">
-        {/* Desktop — full collage, absolute; headline centered in this frame */}
+      <section className="relative mb-0 overflow-hidden lg:min-h-[calc(100svh-112px)] lg:mb-0">
+
+        {/* Desktop — scattered image collage */}
         <div className="pointer-events-none absolute inset-0 hidden overflow-hidden lg:block">
           {HERO_IMAGES.map(({ id, src, style }) => (
             <div
@@ -80,9 +98,9 @@ export default function Home() {
           ))}
         </div>
 
-        {/* Headline — mobile first in flow; desktop: H2 centred in collage (vert + horiz) */}
-        <Container className="relative z-10 flex min-h-0 justify-center pointer-events-none pt-[calc(112px+100px)] pb-[100px] lg:absolute lg:inset-0 lg:min-h-0 lg:w-full lg:pt-[44px] lg:pb-0 lg:flex lg:items-center lg:justify-center">
-          <div className="pointer-events-auto mx-auto w-full max-w-[min(100%,640px)] text-center">
+        {/* Headline — mobile: normal flow with top padding; desktop: true vertical+horizontal centre */}
+        <Container className="relative z-10 flex min-h-0 justify-center pointer-events-none pt-[calc(112px+100px)] pb-[100px] lg:absolute lg:inset-0 lg:min-h-0 lg:w-full lg:pt-0 lg:pb-0 lg:flex lg:items-center lg:justify-center">
+          <div className="pointer-events-auto mx-auto w-full max-w-[min(100%,520px)] text-center">
             <h2 className="type-h2 text-text-base">
               Hi, I'm Martina.
               <br />
@@ -95,12 +113,12 @@ export default function Home() {
           </div>
         </Container>
 
-        {/* Mobile — three photos in a row below headline */}
+        {/* Mobile — three photos below headline */}
         <div className="relative z-10 flex flex-nowrap justify-center gap-x-sp-12 px-sp-16 pb-0 lg:hidden">
-          {[1, 2, 5].map((id) => {
+          {[1, 3, 6].map((id) => {
             const item = HERO_IMAGES.find((h) => h.id === id)
             if (!item?.src) return null
-            const rotations = { 1: '-rotate-3', 2: 'rotate-2', 5: '-rotate-2' }
+            const rotations = { 1: '-rotate-3', 3: '-rotate-1', 6: 'rotate-3' }
             return (
               <div
                 key={id}
@@ -113,8 +131,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Divider between hero and bio ─────────────────────────────────────── */}
-      <div className="py-[100px]">
+      {/* ── Divider: 100px above + 100px below ──────────────────────────────── */}
+      <div className="py-[100px] lg:py-[100px]">
         <Container>
           <div className="h-px w-full bg-brand-accent" aria-hidden />
         </Container>
