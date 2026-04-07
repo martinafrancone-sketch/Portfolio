@@ -16,7 +16,7 @@ export default function Navbar() {
           to="/"
           className="text-center outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-bg-base rounded-rd-4"
         >
-          <h2 className="font-body text-h3 leading-h3 font-semibold text-brand-accent">
+          <h2 className="type-h2 text-brand-accent">
             Martina Francone
           </h2>
         </NavLink>

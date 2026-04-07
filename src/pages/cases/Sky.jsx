@@ -80,7 +80,7 @@ export default function Sky() {
         </div>
       </section>
 
-      <section id="problem" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+      <section id="problem" className={`py-[100px] border-t border-brand-accent ${SCROLL_ANCHOR}`}>
         <div className="w-full">
           <CaseStudyContentColumn>
             <SectionIntro title="Why it needed to change">
@@ -103,7 +103,7 @@ export default function Sky() {
         </div>
       </section>
 
-      <section id="users" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+      <section id="users" className={`py-[100px] border-t border-brand-accent ${SCROLL_ANCHOR}`}>
         <div className="w-full">
           <CaseStudyContentColumn>
             <SectionIntro title="Getting to know the users">
@@ -126,7 +126,7 @@ export default function Sky() {
         </div>
       </section>
 
-      <section id="brainstorm" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+      <section id="brainstorm" className={`py-[100px] border-t border-brand-accent ${SCROLL_ANCHOR}`}>
         <div className="w-full">
           <CaseStudyContentColumn>
             <SectionIntro title="Brainstorming solutions" />
@@ -135,7 +135,7 @@ export default function Sky() {
         </div>
       </section>
 
-      <section id="lifecycle" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+      <section id="lifecycle" className={`py-[100px] border-t border-brand-accent ${SCROLL_ANCHOR}`}>
         <div className="w-full">
           <CaseStudyContentColumn>
             <SectionIntro title="Defining the asset lifecycle">
@@ -163,7 +163,7 @@ export default function Sky() {
         </div>
       </section>
 
-      <section id="flows" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+      <section id="flows" className={`py-[100px] border-t border-brand-accent ${SCROLL_ANCHOR}`}>
         <div className="w-full">
           <CaseStudyContentColumn>
             <SectionIntro title="User flows">
@@ -189,7 +189,7 @@ export default function Sky() {
         </div>
       </section>
 
-      <section id="design-system" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+      <section id="design-system" className={`py-[100px] border-t border-brand-accent ${SCROLL_ANCHOR}`}>
         <div className="w-full">
           <CaseStudyContentColumn>
             <SectionIntro title="Establishing a design system">
@@ -212,7 +212,7 @@ export default function Sky() {
         </div>
       </section>
 
-      <section id="user-testing" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+      <section id="user-testing" className={`py-[100px] border-t border-brand-accent ${SCROLL_ANCHOR}`}>
         <div className="w-full">
           <CaseStudyContentColumn>
             <SectionIntro title="User testing">
@@ -226,7 +226,7 @@ export default function Sky() {
         </div>
       </section>
 
-      <section id="final-designs" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+      <section id="final-designs" className={`py-[100px] border-t border-brand-accent ${SCROLL_ANCHOR}`}>
         <div className="w-full">
           <CaseStudyContentColumn>
             <SectionIntro title="Designing the AWM experience">
@@ -246,7 +246,7 @@ export default function Sky() {
         </div>
       </section>
 
-      <section id="impact" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+      <section id="impact" className={`py-[100px] border-t border-brand-accent ${SCROLL_ANCHOR}`}>
         <div className="w-full">
           <CaseStudyContentColumn>
             <SectionIntro title="Testing, validation, and impact">

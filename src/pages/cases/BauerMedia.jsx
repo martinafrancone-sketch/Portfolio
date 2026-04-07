@@ -101,7 +101,7 @@ export default function BauerMedia() {
         </div>
       </section>
 
-      <section id="problem" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+      <section id="problem" className={`py-[100px] border-t border-brand-accent ${SCROLL_ANCHOR}`}>
         <div className="w-full">
           <CaseStudyContentColumn>
             <SectionIntro title="Lack of personalisation">
@@ -123,7 +123,7 @@ export default function BauerMedia() {
         </div>
       </section>
 
-      <section id="competitors" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+      <section id="competitors" className={`py-[100px] border-t border-brand-accent ${SCROLL_ANCHOR}`}>
         <div className="w-full">
           <CaseStudyContentColumn>
             <SectionIntro title="Learning from similar products">
@@ -137,7 +137,7 @@ export default function BauerMedia() {
         </div>
       </section>
 
-      <section id="terminology" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+      <section id="terminology" className={`py-[100px] border-t border-brand-accent ${SCROLL_ANCHOR}`}>
         <div className="w-full">
           <CaseStudyContentColumn>
             <SectionIntro title="Making content easier to understand">
@@ -164,7 +164,7 @@ export default function BauerMedia() {
         </div>
       </section>
 
-      <section id="user-journey" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+      <section id="user-journey" className={`py-[100px] border-t border-brand-accent ${SCROLL_ANCHOR}`}>
         <div className="w-full">
           <CaseStudyContentColumn>
             <SectionIntro title="Structuring the library experience">
@@ -178,7 +178,7 @@ export default function BauerMedia() {
         </div>
       </section>
 
-      <section id="first-prototype" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+      <section id="first-prototype" className={`py-[100px] border-t border-brand-accent ${SCROLL_ANCHOR}`}>
         <div className="w-full">
           <CaseStudyContentColumn>
             <SectionIntro title="Exploring the first solution">
@@ -192,7 +192,7 @@ export default function BauerMedia() {
         </div>
       </section>
 
-      <section id="user-testing" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+      <section id="user-testing" className={`py-[100px] border-t border-brand-accent ${SCROLL_ANCHOR}`}>
         <div className="w-full">
           <CaseStudyContentColumn>
             <SectionIntro title="What users told us">
@@ -223,7 +223,7 @@ export default function BauerMedia() {
         </div>
       </section>
 
-      <section id="shipping" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+      <section id="shipping" className={`py-[100px] border-t border-brand-accent ${SCROLL_ANCHOR}`}>
         <div className="w-full">
           <CaseStudyContentColumn>
             <div className="flex flex-col gap-sp-16">
@@ -267,7 +267,7 @@ export default function BauerMedia() {
         </div>
       </section>
 
-      <section id="outcome" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+      <section id="outcome" className={`py-[100px] border-t border-brand-accent ${SCROLL_ANCHOR}`}>
         <div className="w-full">
           <CaseStudyContentColumn>
             <div className="flex flex-col gap-sp-24">

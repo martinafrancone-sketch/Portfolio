@@ -56,8 +56,8 @@ const EDUCATION = [
   },
 ]
 
-const dividerWithinSection = 'my-sp-40 h-px bg-text-base opacity-[0.12]'
-const dividerSectionLine = 'h-[2px] bg-text-base opacity-30'
+const dividerWithinSection = 'my-sp-40 h-px bg-brand-accent opacity-90'
+const dividerSectionLine = 'h-px bg-brand-accent opacity-90'
 
 export default function About() {
   return (
@@ -150,7 +150,7 @@ export default function About() {
                   {EXPERIENCE.map(({ role, company, period }) => (
                     <li key={`${company}-${period}`} className="flex flex-col gap-sp-8">
                       <p className="type-body-sm text-text-highlight opacity-60">{period}</p>
-                      <h3 className="type-h3 text-text-base">{role}</h3>
+                      <p className="type-body-md text-text-base">{role}</p>
                       <p className="type-body-sm text-text-highlight">{company}</p>
                     </li>
                   ))}
@@ -163,7 +163,7 @@ export default function About() {
                   {EDUCATION.map(({ degree, institution, period }) => (
                     <li key={institution} className="flex flex-col gap-sp-8">
                       <p className="type-body-sm text-text-highlight opacity-60">{period}</p>
-                      <h3 className="type-h3 text-text-base">{degree}</h3>
+                      <p className="type-body-md text-text-base">{degree}</p>
                       <p className="type-body-sm text-text-highlight">{institution}</p>
                     </li>
                   ))}
