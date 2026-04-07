@@ -8,11 +8,11 @@ const LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border-primary bg-surface-bg-base py-sp-40">
+    <footer className="border-t border-brand-accent bg-surface-bg-base py-sp-40">
       <Container>
         <div className="flex flex-col md:flex-row items-center justify-between gap-sp-24">
           {/* Left */}
-          <h3 className="type-h3 text-brand-accent">Let's work together</h3>
+          <h2 className="type-h2 text-brand-accent">Let's work together</h2>
 
           {/* Right — copyright + links in one row */}
           <div className="flex items-center gap-sp-24">

@@ -178,7 +178,7 @@ export default function NativeInstruments() {
       </section>
 
       {/* ── Why this needed to change ───────────────────────────────────────── */}
-      <section id="why-change" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+      <section id="why-change" className={`py-[100px] border-t border-brand-accent ${SCROLL_ANCHOR}`}>
         <div className="w-full">
           <CaseStudyContentColumn className="!gap-[44px]">
             <div className="flex flex-col gap-sp-24">
@@ -215,7 +215,7 @@ export default function NativeInstruments() {
       </section>
 
       {/* ── Understanding the current structure ─────────────────────────────── */}
-      <section id="understanding" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+      <section id="understanding" className={`py-[100px] border-t border-brand-accent ${SCROLL_ANCHOR}`}>
         <div className="w-full">
           <CaseStudyContentColumn>
             <div className="flex flex-col gap-sp-24">
@@ -234,7 +234,7 @@ export default function NativeInstruments() {
       </section>
 
       {/* ── Hearing it from users ─────────────────────────────────────────────── */}
-      <section id="hearing" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+      <section id="hearing" className={`py-[100px] border-t border-brand-accent ${SCROLL_ANCHOR}`}>
         <div className="w-full">
           <CaseStudyContentColumn className="!gap-[44px]">
             <div className="flex flex-col gap-sp-24">
@@ -267,7 +267,7 @@ export default function NativeInstruments() {
       </section>
 
       {/* ── Information architecture ───────────────────────────────────────── */}
-      <section id="shaping" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+      <section id="shaping" className={`py-[100px] border-t border-brand-accent ${SCROLL_ANCHOR}`}>
         <div className="w-full">
           <CaseStudyContentColumn>
             <div className="flex flex-col gap-sp-24">
@@ -290,7 +290,7 @@ export default function NativeInstruments() {
       </section>
 
       {/* ── Validating the direction ────────────────────────────────────────── */}
-      <section id="validating" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+      <section id="validating" className={`py-[100px] border-t border-brand-accent ${SCROLL_ANCHOR}`}>
         <div className="w-full">
           <CaseStudyContentColumn>
             <div className="flex flex-col gap-sp-24">
@@ -327,7 +327,7 @@ export default function NativeInstruments() {
       </section>
 
       {/* ── Final results ───────────────────────────────────────────────────── */}
-      <section id="final-results" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+      <section id="final-results" className={`py-[100px] border-t border-brand-accent ${SCROLL_ANCHOR}`}>
         <div className="w-full">
           <CaseStudyContentColumn>
             <div className="flex flex-col gap-sp-16">
@@ -356,7 +356,7 @@ export default function NativeInstruments() {
       </section>
 
       {/* ── Outcome & next steps ────────────────────────────────────────────── */}
-      <section id="outcome" className={`py-[100px] border-t border-border-primary ${SCROLL_ANCHOR}`}>
+      <section id="outcome" className={`py-[100px] border-t border-brand-accent ${SCROLL_ANCHOR}`}>
         <div className="w-full">
           <CaseStudyContentColumn>
             <div className="flex flex-col gap-sp-24">

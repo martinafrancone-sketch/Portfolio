@@ -80,10 +80,10 @@ export default function Home() {
           ))}
         </div>
 
-        {/* Headline — mobile first in flow; desktop: H1 centred in collage (vert + horiz) */}
-        <Container className="relative z-10 flex min-h-0 justify-center pointer-events-none pt-[calc(112px+100px)] pb-[100px] lg:absolute lg:inset-0 lg:min-h-0 lg:w-full lg:pt-0 lg:pb-0 lg:flex lg:items-center lg:justify-center">
+        {/* Headline — mobile first in flow; desktop: H2 centred in collage (vert + horiz) */}
+        <Container className="relative z-10 flex min-h-0 justify-center pointer-events-none pt-[calc(112px+100px)] pb-[100px] lg:absolute lg:inset-0 lg:min-h-0 lg:w-full lg:pt-[44px] lg:pb-0 lg:flex lg:items-center lg:justify-center">
           <div className="pointer-events-auto mx-auto w-full max-w-[min(100%,640px)] text-center">
-            <h1 className="type-h1 text-text-base">
+            <h2 className="type-h2 text-text-base">
               Hi, I'm Martina.
               <br />
               I'm a{' '}
@@ -91,7 +91,7 @@ export default function Home() {
               {' '}and{' '}
               <Link to="/illustration" className="underline text-text-highlight">Illustrator</Link>
               , based in London, UK.
-            </h1>
+            </h2>
           </div>
         </Container>
 
@@ -113,14 +113,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Blue bio + case-study images ─────────────────────────────────────── */}
-      {/*
-        No items constraint → both columns stretch to equal height.
-        bg-blue-100 on the flex-1 div fills the full column height automatically.
-        Right column: flex-1 images fill the column without buttons.
-      */}
+      {/* ── Divider between hero and bio ─────────────────────────────────────── */}
+      <div className="py-[100px]">
+        <Container>
+          <div className="h-px w-full bg-brand-accent" aria-hidden />
+        </Container>
+      </div>
+
       {/* ── Bio statements — centred H2, 100px side padding ─────────────────── */}
-      <section className="py-[100px] mb-[100px]">
+      <section className="pb-[100px] mb-[100px]">
         <Container>
           <div className="mx-auto flex max-w-[860px] flex-col items-stretch gap-sp-40 text-center text-brand-accent">
             <p className="type-h2">
@@ -150,7 +151,7 @@ export default function Home() {
         Images are absolutely positioned; text is z-10 and centred.
       */}
       {/* flex items-center centres the text vertically within the image area */}
-      <section className="relative overflow-hidden min-h-[520px] py-[100px] border-t border-border-primary border-b flex items-center justify-center">
+      <section className="relative overflow-hidden min-h-[520px] py-[100px] border-t border-brand-accent border-b flex items-center justify-center">
         {ILLUSTRATION_IMAGES.map(({ id, src, style }) => (
           <div
             key={id}
