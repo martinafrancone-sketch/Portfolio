@@ -90,7 +90,7 @@ export default function Home() {
           {HERO_IMAGES.map(({ id, src, style }) => (
             <div
               key={id}
-              className="absolute rounded-rd-4 bg-surface-bg-highlight border border-border-primary overflow-hidden"
+              className="absolute rounded-rd-4 bg-surface-bg-highlight overflow-hidden"
               style={style}
             >
               {src && <img src={src} alt="" className="w-full h-full object-cover" />}
@@ -122,7 +122,7 @@ export default function Home() {
             return (
               <div
                 key={id}
-                className={`shrink-0 w-[30%] max-w-[108px] aspect-[3/4] overflow-hidden rounded-rd-4 border border-border-primary bg-surface-bg-highlight shadow-lg ${rotations[id] ?? ''}`}
+                className={`shrink-0 w-[30%] max-w-[108px] aspect-[3/4] overflow-hidden rounded-rd-4 bg-surface-bg-highlight shadow-lg ${rotations[id] ?? ''}`}
               >
                 <img src={item.src} alt="" className="size-full object-cover" />
               </div>
@@ -173,7 +173,7 @@ export default function Home() {
         {ILLUSTRATION_IMAGES.map(({ id, src, style }) => (
           <div
             key={id}
-            className="absolute hidden lg:block rounded-rd-4 bg-surface-bg-highlight border border-border-primary overflow-hidden"
+            className="absolute hidden lg:block rounded-rd-4 bg-surface-bg-highlight overflow-hidden"
             style={style}
           >
             {src && <img src={src} alt="" className="w-full h-full object-cover" />}

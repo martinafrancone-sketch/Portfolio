@@ -1,7 +1,7 @@
 import Container from './Container'
 
 export const CASE_STUDY_IMG_BORDER =
-  'rounded-rd-8 border border-white-100 box-border'
+  'rounded-rd-8 box-border'
 
 /** Editorial width; 100px vertical rhythm between major blocks */
 export function CaseStudyContentColumn({ children, className = '' }) {

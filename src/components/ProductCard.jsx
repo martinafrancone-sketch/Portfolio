@@ -27,7 +27,7 @@ export default function ProductCard({
     >
       {/* Image with optional company logo overlay */}
       <div
-        className={`relative w-full shrink-0 rounded-rd-8 overflow-hidden border border-border-primary md:w-[591px] md:h-[397px] aspect-video md:aspect-auto ${imageContain ? `${containBg} flex items-center justify-center p-sp-24` : 'bg-surface-bg-highlight'}`}
+        className={`relative w-full shrink-0 rounded-rd-8 overflow-hidden md:w-[591px] md:h-[397px] aspect-video md:aspect-auto ${imageContain ? `${containBg} flex items-center justify-center p-sp-24` : 'bg-surface-bg-highlight'}`}
       >
         {image
           ? (
