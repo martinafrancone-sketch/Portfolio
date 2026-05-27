@@ -64,32 +64,35 @@ export default function About() {
     <>
       <section className="pt-[212px]">
         <Container>
-          <div className="grid grid-cols-1 md:grid-cols-2 md:items-stretch gap-[44px] pb-[50px]">
+          <div className="grid grid-cols-1 md:grid-cols-2 md:items-stretch gap-[44px] pb-[100px]">
             <div className="min-w-0 max-w-[600px]">
-              <h2 className="font-heading text-h2 leading-h2 font-regular text-text-base">
-                I'm a <span className="text-text-highlight">Senior Product Designer</span> specialised in{' '}
-                <span className="text-text-highlight">end-to-end experiences</span> and{' '}
-                <span className="text-text-highlight">product strategy</span> for media &amp; creative platforms.
+              <h2 className="type-body-md text-text-base">
+                I'm a Senior Product Designer specialised in media and creative tools, currently helping design
+                the future of music production at{' '}
+                <a
+                  href="https://www.native-instruments.com/en/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline text-text-highlight"
+                >
+                  Native Instruments
+                </a>
+                .
               </h2>
 
               <div className={dividerWithinSection} />
 
-              <p className="font-heading text-h2 leading-h2 font-regular text-text-base">
-                I grew up in the <span className="text-text-highlight">Italian Alps</span>, surrounded by mountains and nature.
-                After studying design and later doing an{' '}
-                <span className="text-text-highlight">MSc in UX Design</span>, I lived
-                in Sweden, Denmark, and eventually settled in the UK.
+              <p className="type-body-md text-text-base">
+                As an artist and illustrator, I combine folk surrealism with everyday life and nature. The
+                worlds I explore sit somewhere between memory and dream, rooted in a mix of observation and
+                imagination.
               </p>
 
               <div className={dividerWithinSection} />
 
-              <p className="font-heading text-h2 leading-h2 font-regular text-text-base">
-                I love designing, and I've recently taught myself{' '}
-                <span className="text-text-highlight">AI coding</span>, which is how I built this website.
-              </p>
-              <p className="font-heading text-h2 leading-h2 font-regular text-text-base mt-sp-24">
-                Outside of work, you'll find me drawing, climbing, crocheting, or
-                playing the piano.
+              <p className="type-body-md text-text-base">
+                I grew up in the Italian Alps, surrounded by mountains and nature. After studying design and
+                later doing an MSc in UX design, I lived in Sweden, Denmark, and eventually settled in the UK.
               </p>
             </div>
 
@@ -98,7 +101,7 @@ export default function About() {
               <div className="sticky top-[112px] flex justify-end">
                 <div className="relative w-full max-w-[400px] max-h-[min(400px,calc(100vh-112px))] aspect-square rounded-rd-8 overflow-hidden shrink-0 bg-surface-bg-highlight">
                   <img
-                    src="/Photos/68bcd563-b099-4eb4-8d18-d047178c1253.jpg"
+                    src="/Photos/IMG_0108.jpg"
                     alt="Martina Francone"
                     className="absolute inset-0 h-full w-full object-cover object-center scale-[1.08]"
                   />
@@ -109,7 +112,7 @@ export default function About() {
             <div className="md:hidden flex justify-center col-span-full pt-sp-24 pb-sp-24">
               <div className="relative w-full aspect-square max-w-[400px] rounded-rd-8 overflow-hidden bg-surface-bg-highlight">
                 <img
-                  src="/Photos/68bcd563-b099-4eb4-8d18-d047178c1253.jpg"
+                  src="/Photos/IMG_0108.jpg"
                   alt="Martina Francone"
                   className="absolute inset-0 h-full w-full object-cover object-center scale-[1.08]"
                 />

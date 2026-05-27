@@ -17,7 +17,7 @@ export default function PageBio({ children, className = '' }) {
       ].join(' ')}
     >
       <Container>
-        <h2 className="font-heading text-h2 leading-h2 font-regular text-text-base text-center max-w-[760px] mx-auto">
+        <h2 className="type-body-md text-text-base text-center max-w-[760px] mx-auto">
           {children}
         </h2>
       </Container>

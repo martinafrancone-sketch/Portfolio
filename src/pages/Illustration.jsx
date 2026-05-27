@@ -29,9 +29,9 @@ export default function Illustration() {
         <Section>
           <div className="flex flex-col gap-[100px]">
             {illustrationSections.map((section) => (
-              <div key={section.id}>
+              <div key={section.id} className={section.id === 2 ? 'mb-[100px]' : ''}>
                 {/* 50px between section title and content below */}
-                <h2 className="type-h2 text-text-base mb-[50px]">{section.title}</h2>
+                <h2 className="type-h2 text-text-base mb-[100px] text-center">{section.title}</h2>
 
                 {/* Left-aligned image grid — starts flush with the section title */}
                 <div className="flex flex-wrap justify-center gap-x-[44px] gap-y-[50px]">
@@ -76,7 +76,7 @@ export default function Illustration() {
 
                 {/* Selected clients + Exhibitions — shown only after section 1 */}
                 {section.id === 1 && (
-                  <div className="mt-[100px]">
+                  <div className="mt-[150px] mb-[100px]">
                     <PageColumns>
                     {/* Selected clients */}
                     <div className="flex flex-col gap-[50px]">

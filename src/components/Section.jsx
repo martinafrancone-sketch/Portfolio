@@ -16,7 +16,7 @@ Section.Header = function SectionHeader({ eyebrow, title, description, className
   return (
     <div className={['mb-[50px] flex flex-col gap-sp-16', className].join(' ')}>
       {eyebrow && (
-        <span className="type-body-sm text-text-highlight tracking-widest">
+        <span className="type-body-md font-bold text-text-highlight tracking-widest">
           {eyebrow}
         </span>
       )}
