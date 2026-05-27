@@ -127,7 +127,7 @@ export default function NativeInstruments() {
       <section id="overview" className={`pt-[212px] pb-[60px] ${SCROLL_ANCHOR}`}>
         <div className="w-full">
           <div className="flex flex-col items-center text-center gap-[44px]">
-            <h2 className="font-heading text-h2 leading-h2 font-regular text-text-base max-w-[900px]">
+            <h2 className="type-body-md text-text-base max-w-[900px]">
               Native Access homepage &amp; IA concept
             </h2>
             <p className="type-body-md text-text-base">Native Instruments</p>
@@ -150,7 +150,7 @@ export default function NativeInstruments() {
           </CaseStudyContentColumn>
 
           <div className="w-full max-w-[1058px] mx-auto text-center py-[100px]">
-            <h2 className="font-heading text-h2 leading-h2 font-regular text-text-base max-w-[900px] mx-auto">
+            <h2 className="type-body-md text-text-base max-w-[900px] mx-auto">
               This is how I redesigned a platform used by +650,000 users
             </h2>
           </div>

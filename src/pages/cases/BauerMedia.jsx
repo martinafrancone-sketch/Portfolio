@@ -56,7 +56,7 @@ export default function BauerMedia() {
       <section id="overview" className={`pt-[212px] pb-[60px] ${SCROLL_ANCHOR}`}>
         <div className="w-full">
           <div className="flex flex-col items-center text-center gap-[44px]">
-            <h2 className="font-heading text-h2 leading-h2 font-regular text-text-base max-w-[900px]">
+            <h2 className="type-body-md text-text-base max-w-[900px]">
               Introducing personalisation in Rayo
             </h2>
             <p className="type-body-md text-text-base">Bauer Media</p>

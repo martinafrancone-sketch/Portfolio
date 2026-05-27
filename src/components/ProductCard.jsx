@@ -60,7 +60,7 @@ export default function ProductCard({
         {year && (
           <span className="type-body-sm text-text-highlight opacity-60">{year}</span>
         )}
-        <h3 className="type-h3 text-text-base">{title}</h3>
+        <h3 className="type-body-md font-bold text-text-base">{title}</h3>
         {company && (
           <p className="type-body-md text-text-highlight">{company}</p>
         )}
