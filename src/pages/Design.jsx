@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import PageBio, { Mark } from '../components/PageBio'
+import PageBio from '../components/PageBio'
 import Tabs from '../components/Tabs'
 import ProductCard from '../components/ProductCard'
 import Container, { PageColumns } from '../components/Container'
@@ -39,13 +39,9 @@ export default function Design() {
     <>
       {/* ── Centred bio statement ──────────────────────────────────────────── */}
       <PageBio>
-        I've been designing for the past <Mark>6+</Mark> years. I specialise in{' '}
-        <Mark>mapping complex ecosystems</Mark>. I help shape{' '}
-        <Mark>product strategy</Mark>. I define{' '}
-        <Mark>software/hardware interplay</Mark>. I design{' '}
-        <Mark>creative workflows</Mark>. I balance{' '}
-        <Mark>user needs &amp; business vision</Mark>. I{' '}
-        <Mark>vibe code</Mark> and ship products.
+        I've been designing digital products for six+ years, specialising in complex ecosystems,
+        end-to-end user journeys, and product strategy. Recently I've been enjoying designing music
+        production tools, virtual instruments, and core platform experiences at Native Instruments.
       </PageBio>
 
       {/* ── Tab toggle ────────────────────────────────────────────────────── */}
